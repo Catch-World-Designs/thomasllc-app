@@ -1,0 +1,227 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "windows", "debian-openssl-1.0.x", "debian-openssl-3.0.x", "rhel-openssl-1.0.x", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum ContentStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum LeadStatus {
+  NEW
+  REVIEWING
+  CONTACTED
+  QUALIFIED
+  CLOSED
+  ARCHIVED
+}
+
+enum AccountApproval {
+  PENDING_EMAIL
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id                String          @id @default(cuid())
+  name              String
+  email             String          @unique
+  passwordHash      String
+  role              Role            @default(EDITOR)
+  active            Boolean         @default(true)
+  emailVerifiedAt   DateTime?
+  approvalStatus    AccountApproval @default(APPROVED)
+  registrationIp    String?
+  sessionVersion    Int             @default(0)
+  activities        ActivityLog[]
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+}
+
+model Page {
+  id             String        @id @default(cuid())
+  title          String
+  slug           String        @unique
+  heroTitle      String
+  heroSubtitle   String?
+  bodyContent    Json
+  seoTitle       String
+  seoDescription String
+  seoKeywords    String?
+  status         ContentStatus @default(DRAFT)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  title       String
+  slug        String        @unique
+  category    String
+  location    String?
+  summary     String
+  description String
+  image       String?
+  status      ContentStatus @default(DRAFT)
+  featured    Boolean       @default(false)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model PortfolioItem {
+  id          String   @id @default(cuid())
+  title       String
+  category    String
+  description String
+  image       String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model NewsPost {
+  id             String        @id @default(cuid())
+  title          String
+  slug           String        @unique
+  excerpt        String
+  content        Json
+  featuredImage  String?
+  category       String
+  author         String
+  status         ContentStatus @default(DRAFT)
+  seoTitle       String
+  seoDescription String
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model ContactInquiry {
+  id          String     @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  message     String
+  inquiryType String
+  status      LeadStatus @default(NEW)
+  createdAt   DateTime   @default(now())
+}
+
+model InvestorInquiry {
+  id                 String     @id @default(cuid())
+  name               String
+  email              String
+  phone              String?
+  company            String?
+  investorType       String?
+  investmentInterest String
+  investmentRange    String?
+  message            String?
+  status             LeadStatus @default(NEW)
+  createdAt          DateTime   @default(now())
+}
+
+model PropertySubmission {
+  id                     String     @id @default(cuid())
+  ownerName              String
+  email                  String
+  phone                  String
+  propertyType           String
+  propertyAddress        String
+  city                   String
+  state                  String
+  askingPrice            String?
+  propertyDetails        String
+  occupancyStatus        String?
+  preferredContactMethod String?
+  fileUploads            Json?
+  status                 LeadStatus @default(NEW)
+  createdAt              DateTime   @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model NotificationRecipient {
+  id              String   @id @default(cuid())
+  label           String?
+  email           String   @unique
+  active          Boolean  @default(true)
+  contactEnabled  Boolean  @default(true)
+  investorEnabled Boolean  @default(true)
+  propertyEnabled Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Company {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  industry    String
+  website     String?
+  logo        String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  fileName  String
+  url       String
+  type      String
+  size      Int
+  altText   String?
+  createdAt DateTime @default(now())
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  resource  String
+  details   Json?
+  createdAt DateTime @default(now())
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  email     String
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
+
+model EmailVerificationToken {
+  id        String    @id @default(cuid())
+  email     String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([email])
+}

@@ -1,0 +1,192 @@
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 18px;
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid rgba(242, 238, 229, .13);
+  background:
+    radial-gradient(circle at 100% 0, rgba(46, 197, 160, .055), transparent 30%),
+    radial-gradient(circle at 0 100%, rgba(255, 169, 55, .055), transparent 28%),
+    rgba(242, 238, 229, .025);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, .16);
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field label,
+.consent label {
+  color: rgba(247, 245, 240, 0.82);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 16px;
+  border: 1px solid rgba(247, 245, 240, 0.22);
+  border-radius: 0;
+  color: var(--ivory);
+  outline: none;
+  background: rgba(242, 238, 229, .035);
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--teal);
+  background: rgba(242, 238, 229, .07);
+  box-shadow:
+    inset 3px 0 var(--teal),
+    0 0 0 3px rgba(46, 197, 160, .08);
+}
+
+.field select option {
+  color: var(--ink);
+}
+
+.field input[type="file"] {
+  padding: 10px;
+}
+
+.field input[type="file"]::file-selector-button {
+  min-height: 34px;
+  margin-right: 12px;
+  padding: 0 12px;
+  border: 0;
+  color: var(--ink);
+  background: linear-gradient(100deg, var(--bronze-light), #ff9c37);
+  cursor: pointer;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.helper {
+  color: rgba(247, 245, 240, 0.48);
+  font-size: 0.76rem;
+}
+
+.consent {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.consent input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin-top: 3px;
+  accent-color: var(--bronze);
+}
+
+.consent label {
+  color: rgba(247, 245, 240, 0.62);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.55;
+  text-transform: none;
+}
+
+.submitRow {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 18px;
+}
+
+.submitRow button:disabled {
+  cursor: wait;
+  opacity: 0.58;
+  transform: none;
+}
+
+.error {
+  color: #ffc1bc;
+  font-size: 0.76rem;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.status {
+  grid-column: 1 / -1;
+  padding: 14px 16px;
+  border: 1px solid;
+  font-size: 0.86rem;
+}
+
+.statusSuccess {
+  color: #c8efd6;
+  border-color: rgba(63, 125, 88, 0.8);
+  background: rgba(63, 125, 88, 0.18);
+}
+
+.statusError {
+  color: #ffc1bc;
+  border-color: rgba(169, 68, 66, 0.8);
+  background: rgba(169, 68, 66, 0.18);
+}
+
+@media (max-width: 640px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .wide,
+  .consent,
+  .submitRow {
+    grid-column: auto;
+  }
+
+  .submitRow {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
+
+  .field input[type="file"] {
+    padding: 8px;
+  }
+
+  .field input[type="file"]::file-selector-button {
+    display: block;
+    width: 100%;
+    margin: 0 0 8px;
+  }
+}

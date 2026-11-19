@@ -1,0 +1,32 @@
+CPANEL QUICK START
+==================
+
+Domain: https://thomasllc.cwdezigns.website
+
+1. Do NOT extract this private package in public_html.
+   Extract it to: /home/CPANEL_USER/thomasllc-app
+
+2. cPanel > Setup Node.js App:
+   Node.js: 20 or 22
+   Mode: Production
+   Application root: thomasllc-app
+   Application URL: thomasllc.cwdezigns.website
+   Startup file: app.js
+
+3. In cPanel Terminal:
+   cd ~/thomasllc-app
+   npm install --include=dev
+   npm run cpanel:setup
+   mkdir -p public/uploads storage/private-uploads
+   chmod 700 storage storage/private-uploads
+   chmod 755 public/uploads
+   chmod 600 .env prisma/dev.db
+
+4. Restart the Node.js application.
+
+5. Open:
+   Website: https://thomasllc.cwdezigns.website
+   Admin:   https://thomasllc.cwdezigns.website/admin/login
+
+The ZIP contains private API keys and the database. Delete the uploaded ZIP after
+extracting it. Full instructions are in CPANEL_DEPLOYMENT.md.

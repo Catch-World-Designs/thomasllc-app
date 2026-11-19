@@ -1,0 +1,250 @@
+.footer {
+  color: var(--ivory);
+  background:
+    radial-gradient(circle at 7% 84%, rgba(255, 169, 55, .18), transparent 28%),
+    radial-gradient(circle at 92% 12%, rgba(46, 197, 160, .14), transparent 32%),
+    linear-gradient(145deg, var(--ink), #063d2b);
+}
+
+.brandRibbon {
+  border-top: 1px solid var(--line-dark);
+  border-bottom: 1px solid var(--line-dark);
+  background: rgba(3, 22, 16, 0.6);
+  padding: 18px 0;
+}
+
+.brandRibbonText {
+  margin: 0;
+  text-align: center;
+  color: rgba(247, 245, 240, 0.72);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(64px, 10vw, 160px);
+  padding-top: clamp(80px, 10vw, 150px);
+  padding-bottom: clamp(80px, 10vw, 150px);
+}
+
+.statement h2 {
+  max-width: 700px;
+  margin: 0 0 40px;
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 5.8vw, 6.7rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+}
+
+.statement > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--teal);
+  color: #ffd581;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.statement svg {
+  width: 17px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 34px;
+  align-content: end;
+}
+
+.columns > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.columns a {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(247, 245, 240, 0.66);
+  font-size: 0.82rem;
+  transition: color 180ms ease;
+  overflow-wrap: anywhere;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  color: rgba(247, 245, 240, 0.66);
+  font-size: 0.82rem;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.contactName {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ivory);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.columns a:hover {
+  color: var(--ivory);
+}
+
+.columns svg {
+  width: 15px;
+  flex: 0 0 auto;
+  margin-top: 5px;
+  color: var(--teal);
+}
+
+.label {
+  margin: 0 0 10px;
+  color: var(--ivory);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.legal {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid var(--line-dark);
+  color: rgba(247, 245, 240, 0.45);
+  font-size: 0.68rem;
+}
+
+.legal div {
+  display: flex;
+  gap: 22px;
+}
+
+.legal .copyright {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.credit {
+  color: rgba(247, 245, 240, .58);
+}
+
+.credit a {
+  position: relative;
+  display: inline-block;
+  padding: 1px 0;
+  color: rgba(255, 213, 129, .9);
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
+}
+
+.credit a::after {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--bronze-light), var(--teal));
+  content: "";
+  opacity: .55;
+  transform: scaleX(.35);
+  transform-origin: left;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.credit a:hover {
+  color: #ffe3a8;
+  text-shadow: 0 0 16px rgba(255, 196, 95, .2);
+}
+
+.credit a:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 980px) {
+  .main {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+}
+
+@media (max-width: 620px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .columns > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .legal {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .legal div {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 460px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+
+  .columns > div:first-child {
+    grid-column: auto;
+  }
+
+  .statement h2 {
+    font-size: clamp(2.6rem, 13vw, 4rem);
+  }
+
+  .ticker span {
+    padding-inline: 18px;
+  }
+
+  .ticker span::after {
+    margin-left: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker > div {
+    animation: none;
+  }
+}

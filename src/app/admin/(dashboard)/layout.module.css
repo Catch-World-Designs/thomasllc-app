@@ -1,0 +1,18 @@
+.shell {
+  min-height: 100svh;
+  color: #101826;
+  background: #efede7;
+}
+
+.content {
+  min-height: 100svh;
+  margin-left: 270px;
+  padding: clamp(24px, 3vw, 44px);
+}
+
+@media (max-width: 860px) {
+  .content {
+    margin-left: 0;
+    padding: 22px;
+  }
+}

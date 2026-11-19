@@ -1,0 +1,85 @@
+.page {
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: minmax(0, 1.1fr) minmax(440px, 0.9fr);
+  color: #101826;
+  background: #f7f5f0;
+}
+
+.brandPanel {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  padding: clamp(40px, 7vw, 100px);
+  color: #f7f5f0;
+  background:
+    linear-gradient(rgba(5, 8, 6, .52), rgba(5, 8, 6, .88)),
+    url("/images/hero-development.webp") center / cover;
+}
+
+.mark {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #d3ae78;
+  color: #d3ae78;
+  font-family: var(--serif);
+  letter-spacing: 0.08em;
+}
+
+.brandPanel p {
+  margin: 0 0 8px;
+  color: #d3ae78;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.brandPanel h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.8rem, 5vw, 6rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.brandPanel span {
+  display: block;
+  margin-top: 18px;
+  color: rgba(247, 245, 240, 0.64);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.formPanel {
+  display: grid;
+  place-items: center;
+  padding: 40px;
+  overflow-y: auto;
+}
+
+.formCard {
+  width: min(100%, 500px);
+  padding: 36px 0;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .brandPanel {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 560px) {
+  .formPanel {
+    padding: 28px 20px;
+  }
+}

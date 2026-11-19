@@ -1,0 +1,190 @@
+.hero {
+  position: relative;
+  min-height: min(820px, 82svh);
+  overflow: hidden;
+  color: var(--ivory);
+  background: #02100b;
+}
+
+.image,
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  background-position: center top;
+  background-size: cover;
+  filter: saturate(1.08) contrast(1.07);
+}
+
+.image img {
+  object-fit: cover;
+}
+
+.overlay {
+  background:
+    radial-gradient(circle at 80% 25%, rgba(46, 197, 160, .14), transparent 45%),
+    linear-gradient(180deg, rgba(2, 17, 11, .72) 0%, rgba(2, 17, 11, .32) 40%, rgba(2, 17, 11, .62) 100%),
+    linear-gradient(90deg, rgba(2, 17, 11, .84) 0%, rgba(2, 17, 11, .45) 55%, rgba(2, 17, 11, .15) 100%);
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: min(820px, 82svh);
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 120px;
+  padding-bottom: 70px;
+}
+
+.inner::after {
+  position: absolute;
+  right: 0;
+  bottom: 30px;
+  width: min(28vw, 420px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bronze-light), var(--teal));
+  content: "";
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.breadcrumb svg {
+  width: 13px;
+}
+
+.copy {
+  min-width: 0;
+  max-width: 1080px;
+}
+
+.copy h1 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(3.2rem, 8.5vw, 7.5rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.45);
+}
+
+.copy > p:not(.eyebrow) {
+  max-width: 680px;
+  margin: 0;
+  color: rgba(245, 243, 238, 0.92);
+  font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+  line-height: 1.6;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+
+.actions {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Founder Story keeps the complete horizontal executive photograph visible. */
+.founderStoryHero {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.founderStoryHero .image {
+  background-size: 100% 100%;
+  background-position: center center;
+}
+
+.founderStoryHero .image img {
+  object-position: center center;
+}
+
+.founderStoryHero .inner {
+  min-height: 0;
+  height: 100%;
+}
+
+@media (max-width: 640px) {
+  .hero,
+  .inner {
+    min-height: 700px;
+  }
+
+  .inner {
+    gap: 52px;
+    padding-top: 104px;
+    padding-bottom: 48px;
+  }
+
+  .copy h1 {
+    margin-bottom: 20px;
+    font-size: clamp(3rem, 15vw, 5.1rem);
+    letter-spacing: -.045em;
+    line-height: .92;
+  }
+
+  .copy > p:last-child {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .founderImage {
+    background-position: 76% top;
+  }
+
+  .founderImage img {
+    object-position: 76% top;
+  }
+
+  .inner::after {
+    width: 42vw;
+  }
+
+  .founderStoryHero {
+    display: flex;
+    aspect-ratio: auto;
+    flex-direction: column;
+  }
+
+  .founderStoryHero .image {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex: 0 0 auto;
+    background-size: 100% 100%;
+  }
+
+  .founderStoryHero .overlay {
+    inset: 0 0 auto;
+    height: 56.25vw;
+  }
+
+  .founderStoryHero .inner {
+    position: relative;
+    inset: auto;
+    height: auto;
+    min-height: 0;
+    gap: 36px;
+    padding-top: 28px;
+    padding-bottom: 48px;
+    background: #02100b;
+  }
+
+  .founderStoryHero .copy h1 {
+    font-size: clamp(2.8rem, 13vw, 4.6rem);
+  }
+}

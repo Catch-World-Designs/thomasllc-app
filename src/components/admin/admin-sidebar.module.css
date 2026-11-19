@@ -1,0 +1,140 @@
+.sidebar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: 270px;
+  flex-direction: column;
+  color: #f7f5f0;
+  background:
+    radial-gradient(circle at 25% 12%, rgba(157,116,64,.12), transparent 25%),
+    #070907;
+}
+
+.brand {
+  display: flex;
+  min-height: 88px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--serif);
+  line-height: 1.05;
+}
+
+.brand > span {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #b88746;
+  color: #d3ae78;
+  font-size: 0.78rem;
+}
+
+.brand small {
+  display: block;
+  margin-top: 5px;
+  color: rgba(247, 245, 240, 0.48);
+  font-family: var(--sans);
+  font-size: 0.55rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 3px;
+  padding: 18px 12px;
+  overflow-y: auto;
+}
+
+.sidebar nav a {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  border-radius: 3px;
+  color: rgba(247, 245, 240, 0.62);
+  font-size: 0.78rem;
+  transition:
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.sidebar nav a:hover,
+.sidebar nav .active {
+  color: #f7f5f0;
+  background: rgba(157, 116, 64, .18);
+  box-shadow: inset 2px 0 #caa975;
+}
+
+.sidebar nav svg {
+  width: 17px;
+  color: #b88746;
+}
+
+.user {
+  display: flex;
+  min-height: 80px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding: 14px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.user strong,
+.user span {
+  display: block;
+}
+
+.user strong {
+  font-size: 0.78rem;
+}
+
+.user span {
+  margin-top: 3px;
+  color: rgba(247, 245, 240, 0.45);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.user button {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  color: #f7f5f0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.user svg {
+  width: 17px;
+}
+
+@media (max-width: 860px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+  }
+
+  .sidebar nav {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .sidebar nav a {
+    flex: 0 0 auto;
+  }
+
+  .user {
+    display: none;
+  }
+}

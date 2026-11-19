@@ -1,0 +1,53 @@
+{
+  "name": "thomas-everette-jr-llc",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "cpanel:setup": "prisma generate && next build",
+    "cpanel:start": "node app.js",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "security:audit": "npm audit --audit-level=moderate",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "tsx prisma/seed.ts",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.10.0",
+    "bcryptjs": "^3.0.2",
+    "gsap": "^3.13.0",
+    "jose": "^6.0.11",
+    "lucide-react": "^0.468.0",
+    "next": "^15.4.0",
+    "prisma": "^6.19.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^3.25.0"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "devDependencies": {
+    "@next/bundle-analyzer": "^16.4.6",
+    "@types/node": "20.17.6",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "^19.1.0",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "^15.4.0",
+    "sharp": "^0.35.4",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "postcss": "^8.5.10"
+  },
+  "engines": {
+    "node": ">=20",
+    "npm": ">=10"
+  }
+}

@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
-import bundleAnalyzer from "@next/bundle-analyzer";
 
-const withBundleAnalyzer = bundleAnalyzer({
-  enabled: process.env.ANALYZE === "true",
-});
+// Bundle analyzer is a dev-only tool; load it only on demand so production
+// servers without devDependencies installed can still start.
+function withBundleAnalyzer(config: NextConfig): NextConfig {
+  if (process.env.ANALYZE !== "true") return config;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return require("@next/bundle-analyzer")({ enabled: true })(config);
+  } catch {
+    return config;
+  }
+}
 
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,

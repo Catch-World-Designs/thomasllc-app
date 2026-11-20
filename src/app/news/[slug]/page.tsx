@@ -68,10 +68,6 @@ export default async function NewsArticlePage({ params }: Props) {
       "@type": "Organization",
       name: siteConfig.name,
       url: siteConfig.url,
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteConfig.url}/images/hero-development.webp`,
-      },
     },
     mainEntityOfPage: {
       "@type": "WebPage",

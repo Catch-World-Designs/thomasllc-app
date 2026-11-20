@@ -20,6 +20,13 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/thomas-everette-jr`,
     images: [{ url: imageLibrary.founderOffice }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Thomas Everette Jr. | North Carolina Real Estate Investor & Entrepreneur",
+    description:
+      "Thomas Everette Jr. is a North Carolina real estate investor, developer and entrepreneur with operating experience spanning commercial transportation, property acquisition, real estate development, business management and asset management.",
+    images: [imageLibrary.founderOffice],
+  },
 };
 
 export default function ThomasEveretteJrPage() {
@@ -99,7 +106,6 @@ export default function ThomasEveretteJrPage() {
                 width={1280}
                 height={720}
                 quality={90}
-                priority
                 className={styles.leadershipImage}
                 sizes="(max-width: 900px) 100vw, 55vw"
               />

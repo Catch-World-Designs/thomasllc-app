@@ -116,7 +116,7 @@ export function JsonLd({ nonce, pathname = "/" }: { nonce?: string; pathname?: s
         ],
       },
       ...siteConfig.offices.map((office, index) => ({
-        "@type": "RealEstateAgent",
+        "@type": "LocalBusiness",
         "@id": `${siteConfig.url}/${index === 0 ? "#tarboro-office" : "#raleigh-office"}`,
         name: `${siteConfig.name} - ${office.label}`,
         url: siteConfig.url,

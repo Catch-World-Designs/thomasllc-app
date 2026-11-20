@@ -18,6 +18,13 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/acquisitions`,
     images: [{ url: imageLibrary.commercial }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `Acquisitions | ${siteConfig.name}`,
+    description:
+      "Submit apartment buildings, commercial properties, hotels, retail centers, land, distressed assets, and value-add opportunities to Thomas Everette Jr., LLC.",
+    images: [imageLibrary.commercial],
+  },
 };
 
 const criteria = ["Apartment Buildings", "Commercial Properties", "Hotels & Hospitality", "Retail Centers", "Vacant Land", "Distressed Assets", "Industrial Properties", "Value-Add Investments"];

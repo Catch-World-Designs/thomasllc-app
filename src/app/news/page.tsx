@@ -20,6 +20,13 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/news`,
     images: [{ url: imageLibrary.founderChicagoTrade }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `News & Media | ${siteConfig.name}`,
+    description:
+      "Official news, acquisitions, industry perspectives, and company announcements from Thomas Everette Jr., LLC.",
+    images: [imageLibrary.founderChicagoTrade],
+  },
 };
 
 export default function NewsPage() {

@@ -34,7 +34,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: `${page.title} | ${siteConfig.name}`,
       description: page.description,
+      url: `${siteConfig.url}/${slug}`,
       images: [{ url: page.image }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${page.title} | ${siteConfig.name}`,
+      description: page.description,
+      images: [page.image],
     },
   };
 }

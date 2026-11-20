@@ -21,6 +21,13 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/affordable-workforce-housing`,
     images: [{ url: imageLibrary.project01 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `Affordable & Workforce Housing Development in North Carolina | ${siteConfig.name}`,
+    description:
+      "Thomas Everette Jr., LLC evaluates and pursues opportunities in affordable rental communities, workforce housing development, and attainable homeownership in North Carolina.",
+    images: [imageLibrary.project01],
+  },
 };
 
 const corePillars = [
@@ -217,7 +224,6 @@ export default function AffordableWorkforceHousingPage() {
                   src={imageLibrary.project06}
                   alt="Thomas Everette Jr. at a residential development site"
                   fill
-                  priority
                   sizes="(max-width: 900px) 100vw, 48vw"
                 />
               </div>

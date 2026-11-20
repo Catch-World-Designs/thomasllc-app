@@ -21,6 +21,13 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/investor-relations`,
     images: [{ url: imageLibrary.founderOffice }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `Investor Relations | ${siteConfig.name}`,
+    description:
+      "Explore real estate joint ventures, equity investments, development partnerships, and strategic acquisitions with Thomas Everette Jr., LLC.",
+    images: [imageLibrary.founderOffice],
+  },
 };
 
 const areas = [

@@ -18,6 +18,13 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/contact`,
     images: [{ url: imageLibrary.founderBrickHorizontal }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `Contact | ${siteConfig.name}`,
+    description:
+      "Contact Thomas Everette Jr., LLC in Tarboro and Raleigh, North Carolina regarding real estate acquisitions, development, investor relations, and media inquiries.",
+    images: [imageLibrary.founderBrickHorizontal],
+  },
 };
 
 export default function ContactPage() {

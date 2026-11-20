@@ -64,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const newsArticles = getAllNewsArticles().map((article) => ({
     url: `${baseUrl}/news/${article.slug}`,
+    lastModified: new Date(article.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   compress: true,
   images: {
+    // cPanel/Passenger hosting cannot reliably run the Next.js image optimizer
+    // ("internal image response is empty"), which made images disappear on live pages.
+    // All assets in /public/images are already pre-optimized WebP, so serve them directly.
+    unoptimized: true,
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920],
     imageSizes: [32, 48, 64, 96, 128, 256, 384],

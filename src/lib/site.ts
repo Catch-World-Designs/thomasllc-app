@@ -110,7 +110,7 @@ export const imageLibrary = {
   founderCommercialBalcony: "/images/thomas-everette-jr-commercial-balcony.webp",
   founderApproachablePolo: "/images/thomas-everette-jr-approachable-polo.webp",
   founderChicagoTrade: "/images/thomas-everette-jr-chicago-board-of-trade.webp",
-  leadershipLegacy: "/images/thomas-everette-jr-tamia-everette-real-estate-leadership.png",
+  leadershipLegacy: "/images/thomas-everette-jr-tamia-everette-real-estate-leadership.webp",
   // Project media progress imagery (location-neutral captions only)
   project01: "/images/project-media/01-affordable-housing-front-progress.webp",
   project02: "/images/project-media/02-workforce-housing-front-elevation.webp",

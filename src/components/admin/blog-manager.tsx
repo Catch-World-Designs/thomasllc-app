@@ -161,7 +161,7 @@ export function BlogManager({ initialPosts, authorName, readOnly }: { initialPos
     if (!draft) return;
     const nextStatus = status ?? draft.status;
     if (!draft.title.trim() || !draft.slug.trim() || !draft.excerpt.trim()) {
-      setMessage("Title, URL slug aur excerpt zaroori hain.");
+      setMessage("Title, URL slug and excerpt are required.");
       return;
     }
     setBusy(true);
@@ -187,18 +187,18 @@ export function BlogManager({ initialPosts, authorName, readOnly }: { initialPos
     });
     const result = await response.json();
     setBusy(false);
-    if (!response.ok) { setMessage(result.error || "Save nahi ho saka."); return; }
+    if (!response.ok) { setMessage(result.error || "Could not save the post."); return; }
     setPosts((current) => editing ? current.map((p) => (p.id === result.id ? result : p)) : [result, ...current]);
     setEditing(result);
     setDraft((d) => (d ? { ...d, status: result.status, publishedAt: toLocalInput(result.publishedAt) } : d));
-    setMessage(nextStatus === "PUBLISHED" ? "Published! Post ab website par live hai." : "Saved.");
+    setMessage(nextStatus === "PUBLISHED" ? "Published. The post is now live on the website." : "Saved.");
   }
 
   async function remove(post: Post) {
-    if (!window.confirm(`"${post.title}" permanently delete karni hai?`)) return;
+    if (!window.confirm(`"${post.title}" permanently delete this post?`)) return;
     const response = await fetch(`/api/admin/news/${post.id}`, { method: "DELETE" });
     if (response.ok) setPosts((current) => current.filter((p) => p.id !== post.id));
-    else setMessage("Delete nahi ho saka.");
+    else setMessage("Could not delete the post.");
   }
 
   const siteUrl = siteConfig.url.replace(/\/$/, "");
@@ -209,7 +209,7 @@ export function BlogManager({ initialPosts, authorName, readOnly }: { initialPos
         <div>
           <p>Administration</p>
           <h1>Blog Posts</h1>
-          <span>Blog likhein, SEO meta set karein aur publish karein.</span>
+          <span>Write posts, set SEO metadata and publish.</span>
         </div>
         {!readOnly ? <button type="button" className={styles.primary} onClick={openNew}><Plus size={16} /> New Post</button> : null}
       </header>
@@ -219,7 +219,7 @@ export function BlogManager({ initialPosts, authorName, readOnly }: { initialPos
         <table>
           <thead><tr><th>Title</th><th>Status</th><th>Publish date</th><th>Meta</th><th /></tr></thead>
           <tbody>
-            {posts.length === 0 ? <tr><td colSpan={5} className={styles.empty}>Abhi koi blog post nahi hai. “New Post” se shuru karein.</td></tr> : null}
+            {posts.length === 0 ? <tr><td colSpan={5} className={styles.empty}>No blog posts yet. Click “New Post” to get started.</td></tr> : null}
             {posts.map((post) => {
               const metaOk = post.seoTitle.length >= 30 && post.seoTitle.length <= 60 && post.seoDescription.length >= 120 && post.seoDescription.length <= 160;
               return (
@@ -239,7 +239,7 @@ export function BlogManager({ initialPosts, authorName, readOnly }: { initialPos
           </tbody>
         </table>
       </div>
-      <p className={styles.note}>Website par pehle se maujood purani articles code mein hain; unhe yahan edit nahi kiya ja sakta, lekin ye naye posts ke saath /news par dikhti rehti hain.</p>
+      <p className={styles.note}>The older articles already on the website live in the code and cannot be edited here, but they keep showing on /news alongside new posts.</p>
 
       {draft ? (
         <div className={styles.overlay} role="dialog" aria-modal="true" aria-label="Blog editor">
@@ -282,11 +282,11 @@ export function BlogManager({ initialPosts, authorName, readOnly }: { initialPos
               </div>
               {tab === "write" ? (
                 <textarea ref={area} className={styles.body} value={draft.markdown} onChange={(e) => set("markdown", e.target.value)}
-                  placeholder={"Yahan article likhein ya Word/Google Docs se paste karein.\n\n## Heading ke liye ## se shuru karein\nParagraph ke beech khali line chhorein."} />
+                  placeholder={"Write your article here, or paste it from Word / Google Docs.\n\nStart a line with ## for a heading.\nLeave a blank line between paragraphs."} />
               ) : (
                 <div className={styles.preview}><h1>{draft.title || "Untitled"}</h1><Markdown source={draft.markdown} /></div>
               )}
-              <label className={styles.label}>Excerpt (blog list aur fallback description ke liye)</label>
+              <label className={styles.label}>Excerpt (shown in the blog list and used as a fallback description)</label>
               <textarea className={styles.small} rows={3} value={draft.excerpt} onChange={(e) => set("excerpt", e.target.value)} />
             </div>
 
@@ -296,7 +296,7 @@ export function BlogManager({ initialPosts, authorName, readOnly }: { initialPos
                 <div className={styles.serp}>
                   <small>{siteUrl} › news › {draft.slug || "…"}</small>
                   <b>{draft.seoTitle || draft.title || "Meta title"}</b>
-                  <p>{draft.seoDescription || draft.excerpt || "Meta description yahan dikhegi."}</p>
+                  <p>{draft.seoDescription || draft.excerpt || "Your meta description will appear here."}</p>
                 </div>
               </section>
               <section>
@@ -307,13 +307,13 @@ export function BlogManager({ initialPosts, authorName, readOnly }: { initialPos
                 <textarea rows={3} value={draft.seoDescription} onChange={(e) => set("seoDescription", e.target.value)} />
                 <label className={styles.label}>Focus keyword</label>
                 <input value={draft.seo.focusKeyword || ""} onChange={(e) => setSeo("focusKeyword", e.target.value)} />
-                <label className={styles.label}>Meta keywords (comma separated)</label>
+                <label className={styles.label}>Meta keywords (comma-separated)</label>
                 <input value={draft.seo.keywords || ""} onChange={(e) => setSeo("keywords", e.target.value)} />
                 <label className={styles.label}>Canonical URL (optional)</label>
                 <input value={draft.seo.canonicalUrl || ""} onChange={(e) => setSeo("canonicalUrl", e.target.value)} placeholder={`${siteUrl}/news/${draft.slug}`} />
                 <label className={styles.check}>
                   <input type="checkbox" checked={Boolean(draft.seo.noindex)} onChange={(e) => setSeo("noindex", e.target.checked)} />
-                  Search engines se hide karein (noindex)
+                  Hide from search engines (noindex)
                 </label>
               </section>
               <section>
@@ -322,13 +322,13 @@ export function BlogManager({ initialPosts, authorName, readOnly }: { initialPos
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {draft.featuredImage ? <img className={styles.thumb} src={draft.featuredImage} alt="" /> : null}
                 <div className={styles.inline}>
-                  <input value={draft.featuredImage} onChange={(e) => set("featuredImage", e.target.value)} placeholder="/uploads/… ya https://…" />
+                  <input value={draft.featuredImage} onChange={(e) => set("featuredImage", e.target.value)} placeholder="/uploads/… or https://…" />
                   <button type="button" onClick={() => pick(false)}>Upload</button>
                 </div>
                 <label className={styles.label}>Featured image alt text</label>
                 <input value={draft.seo.imageAlt || ""} onChange={(e) => setSeo("imageAlt", e.target.value)} />
-                <label className={styles.label}>Social share (OG) image — optional</label>
-                <input value={draft.seo.ogImage || ""} onChange={(e) => setSeo("ogImage", e.target.value)} placeholder="Khali = featured image" />
+                <label className={styles.label}>Social share (OG) image (optional)</label>
+                <input value={draft.seo.ogImage || ""} onChange={(e) => setSeo("ogImage", e.target.value)} placeholder="Leave empty to use the featured image" />
               </section>
               <section>
                 <h3>Publishing</h3>
@@ -337,7 +337,7 @@ export function BlogManager({ initialPosts, authorName, readOnly }: { initialPos
                 <datalist id="blog-categories">{CATEGORIES.map((c) => <option key={c} value={c} />)}</datalist>
                 <label className={styles.label}>Author</label>
                 <input value={draft.author} onChange={(e) => set("author", e.target.value)} />
-                <label className={styles.label}>Publish date (future date = scheduled)</label>
+                <label className={styles.label}>Publish date (a future date schedules the post)</label>
                 <input type="datetime-local" value={draft.publishedAt} onChange={(e) => set("publishedAt", e.target.value)} />
                 <label className={styles.label}>Status</label>
                 <select value={draft.status} onChange={(e) => set("status", e.target.value as Post["status"])}>

@@ -118,7 +118,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     return NextResponse.json(record, { status: 201 });
   } catch (error) {
     if ((error as { code?: string })?.code === "P2002") {
-      return NextResponse.json({ error: "Is URL slug ki post pehle se maujood hai. Doosra slug chunein." }, { status: 409 });
+      return NextResponse.json({ error: "A post with this URL slug already exists. Choose a different slug." }, { status: 409 });
     }
     if (error instanceof z.ZodError) return NextResponse.json({ error: "Complete all required fields." }, { status: 400 });
     console.error(`Create ${resource} error`, error);

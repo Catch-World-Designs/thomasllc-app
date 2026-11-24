@@ -38,7 +38,7 @@ export function LoginForm({
 
     if (mode === "register" && data.password !== data.confirmPassword) {
       setMessageType("error");
-      setMessage("Passwords match nahi kar rahe.");
+      setMessage("Passwords do not match.");
       return;
     }
     setStatus("loading");
@@ -53,7 +53,7 @@ export function LoginForm({
       } catch {
         setStatus("idle");
         setMessageType("error");
-        setMessage("Security verification load nahi hui. Page refresh karke dobara try karein.");
+        setMessage("Security verification failed to load. Refresh the page and try again.");
         return;
       }
     }
@@ -79,7 +79,7 @@ export function LoginForm({
 
     form.reset();
     setMessageType("success");
-    setMessage(result.message || "Verification email send ho gayi.");
+    setMessage(result.message || "Verification email sent.");
   }
 
   return (
@@ -148,9 +148,9 @@ export function LoginForm({
               name="password"
               type={showPassword ? "text" : "password"}
               autoComplete={mode === "login" ? "current-password" : "new-password"}
-              minLength={mode === "register" ? 12 : 1}
+              minLength={mode === "register" ? 8 : 1}
               maxLength={128}
-              pattern={mode === "register" ? "(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{12,128}" : undefined}
+              pattern={mode === "register" ? "(?=.*[A-Za-z])(?=.*\\d).{8,128}" : undefined}
               required
             />
             <button
@@ -161,7 +161,7 @@ export function LoginForm({
               {showPassword ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
             </button>
           </div>
-          {mode === "register" ? <small>12+ characters with uppercase, lowercase, number and symbol.</small> : null}
+          {mode === "register" ? <small>At least 8 characters, including a letter and a number.</small> : null}
         </div>
 
         {mode === "register" ? (
@@ -184,7 +184,7 @@ export function LoginForm({
 
         {!recaptchaSiteKey && !localDevelopment ? (
           <p className={styles.captchaNotice}>
-            reCAPTCHA development hook ready hai. Production protection ke liye Google Site Key aur Secret Key configure karein.
+            The reCAPTCHA development hook is ready. Configure a Google Site Key and Secret Key for production protection.
           </p>
         ) : null}
 

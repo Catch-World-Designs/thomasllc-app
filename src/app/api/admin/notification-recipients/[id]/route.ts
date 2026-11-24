@@ -41,9 +41,9 @@ export async function PATCH(
     return NextResponse.json(recipient);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: "Valid recipient settings enter karein." }, { status: 400 });
+      return NextResponse.json({ error: "Enter valid recipient settings." }, { status: 400 });
     }
-    return NextResponse.json({ error: "Recipient update nahi ho saka." }, { status: 409 });
+    return NextResponse.json({ error: "The recipient could not be updated." }, { status: 409 });
   }
 }
 
@@ -66,6 +66,6 @@ export async function DELETE(
     });
     return NextResponse.json({ ok: true });
   } catch {
-    return NextResponse.json({ error: "Recipient delete nahi ho saka." }, { status: 404 });
+    return NextResponse.json({ error: "The recipient could not be deleted." }, { status: 404 });
   }
 }

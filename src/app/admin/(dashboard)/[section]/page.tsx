@@ -10,51 +10,51 @@ export const dynamic = "force-dynamic";
 const sections: Record<string, { title: string; description: string }> = {
   pages: {
     title: "Website Pages",
-    description: "Page copy, hero content, publication status aur SEO metadata manage karein.",
+    description: "Manage page copy, hero content, publication status and SEO metadata.",
   },
   projects: {
     title: "Development Projects",
-    description: "Development projects aur featured project content manage karein.",
+    description: "Manage development projects and featured project content.",
   },
   portfolio: {
     title: "Portfolio Sectors",
-    description: "Investment portfolio categories aur focus areas manage karein.",
+    description: "Manage investment portfolio categories and focus areas.",
   },
   news: {
     title: "News & Media",
-    description: "Official company updates create, edit aur publish karein.",
+    description: "Create, edit and publish official company updates.",
   },
   companies: {
     title: "Companies",
-    description: "Affiliated businesses aur venture descriptions manage karein.",
+    description: "Manage affiliated businesses and venture descriptions.",
   },
   "contact-inquiries": {
     title: "Contact Inquiries",
-    description: "Website se aane wali general inquiries review aur track karein.",
+    description: "Review and track general inquiries from the website.",
   },
   "investor-inquiries": {
     title: "Investor Inquiries",
-    description: "Confidential investor aur partnership inquiries review karein.",
+    description: "Review confidential investor and partnership inquiries.",
   },
   "property-submissions": {
     title: "Property Submissions",
-    description: "Owners aur representatives ki acquisition opportunities review karein.",
+    description: "Review acquisition opportunities from owners and representatives.",
   },
   media: {
     title: "Media Library",
-    description: "Approved website files aur images upload aur manage karein.",
+    description: "Upload and manage approved website files and images.",
   },
   seo: {
     title: "SEO Settings",
-    description: "Page titles, descriptions, keywords aur publishing metadata edit karein.",
+    description: "Edit page titles, descriptions, keywords and publishing metadata.",
   },
   users: {
     title: "Admin Users",
-    description: "Administrator accounts aur role-based permissions manage karein.",
+    description: "Manage administrator accounts and role-based permissions.",
   },
   settings: {
     title: "Email Notifications",
-    description: "Website form submissions ke recipient inboxes manage karein.",
+    description: "Manage the inboxes that receive website form submissions.",
   },
 };
 

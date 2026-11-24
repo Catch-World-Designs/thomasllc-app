@@ -31,7 +31,7 @@ export async function PATCH(
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({
-        error: "Invalid user details. New passwords require 12+ characters, uppercase, lowercase, number and symbol.",
+        error: "Invalid user details. Password must be at least 8 characters and include a letter and a number.",
       }, { status: 400 });
     }
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
@@ -91,7 +91,7 @@ export async function DELETE(
   }
   const { id } = await params;
   if (id === auth.session.sub) {
-    return NextResponse.json({ error: "Active account ko delete nahi kiya ja sakta." }, { status: 400 });
+    return NextResponse.json({ error: "An active account cannot be deleted." }, { status: 400 });
   }
   const target = await prisma.user.findUnique({ where: { id }, select: { role: true, active: true } });
   if (!target) return NextResponse.json({ error: "User not found." }, { status: 404 });

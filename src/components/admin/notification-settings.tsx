@@ -63,12 +63,12 @@ export function NotificationSettings({
     const result = await response.json();
     setBusyId(null);
     if (!response.ok) {
-      notify(result.error || "Recipient add nahi ho saka.", "error");
+      notify(result.error || "The recipient could not be added.", "error");
       return;
     }
     setRecipients((current) => [...current, result]);
     setNewRecipient(blankRecipient);
-    notify(`${result.email} notification list mein add ho gaya.`);
+    notify(`${result.email} was added to the notification list.`);
   }
 
   async function saveRecipient(recipient: NotificationRecipientRow) {
@@ -89,25 +89,25 @@ export function NotificationSettings({
     const result = await response.json();
     setBusyId(null);
     if (!response.ok) {
-      notify(result.error || "Recipient save nahi ho saka.", "error");
+      notify(result.error || "The recipient could not be saved.", "error");
       return;
     }
     setRecipients((current) => current.map((item) => item.id === result.id ? result : item));
-    notify(`${result.email} ki settings save ho gayi hain.`);
+    notify(`Settings saved for ${result.email}.`);
   }
 
   async function deleteRecipient(recipient: NotificationRecipientRow) {
-    if (!window.confirm(`${recipient.email} ko notification list se remove karna hai?`)) return;
+    if (!window.confirm(`Remove ${recipient.email} from the notification list?`)) return;
     setBusyId(recipient.id);
     const response = await fetch(`/api/admin/notification-recipients/${recipient.id}`, { method: "DELETE" });
     setBusyId(null);
     if (!response.ok) {
       const result = await response.json();
-      notify(result.error || "Recipient remove nahi ho saka.", "error");
+      notify(result.error || "The recipient could not be removed.", "error");
       return;
     }
     setRecipients((current) => current.filter((item) => item.id !== recipient.id));
-    notify(`${recipient.email} notification list se remove ho gaya.`);
+    notify(`${recipient.email} was removed from the notification list.`);
   }
 
   async function sendTest(recipient: NotificationRecipientRow) {
@@ -121,10 +121,10 @@ export function NotificationSettings({
     const result = await response.json();
     setBusyId(null);
     if (!response.ok) {
-      notify(result.error || "Test email send nahi hui.", "error");
+      notify(result.error || "Test email could not be sent.", "error");
       return;
     }
-    notify(`Test email ${recipient.email} par send ho gayi.`);
+    notify(`Test email sent to ${recipient.email}.`);
   }
 
   return (
@@ -133,13 +133,13 @@ export function NotificationSettings({
         <div>
           <p>Administration</p>
           <h1>Email Notifications</h1>
-          <span>Website form submissions kin inboxes mein receive hongi, yahan manage karein.</span>
+          <span>Choose which inboxes receive website form submissions.</span>
         </div>
         <div className={`${styles.deliveryStatus} ${deliveryConfigured ? styles.ready : styles.needsSetup}`}>
           {deliveryConfigured ? <CircleCheck aria-hidden="true" /> : <TriangleAlert aria-hidden="true" />}
           <div>
             <strong>{deliveryConfigured ? "Delivery service connected" : "Delivery service needs setup"}</strong>
-            <span>{deliveryConfigured ? `Sender: ${sender}` : "Recipient settings save hongi, lekin email provider key required hai."}</span>
+            <span>{deliveryConfigured ? `Sender: ${sender}` : "Recipient settings will be saved, but an email provider key is required to send mail."}</span>
           </div>
         </div>
       </header>
@@ -154,7 +154,7 @@ export function NotificationSettings({
         <MailCheck aria-hidden="true" />
         <div>
           <strong>Dashboard + email delivery</strong>
-          <p>Har valid submission database aur dashboard mein save hoti hai. Email notification active recipients ko uske baad send hoti hai.</p>
+          <p>Every valid submission is saved to the database and dashboard. Email notifications are then sent to active recipients.</p>
         </div>
         <span>{recipients.filter((recipient) => recipient.active).length} active inboxes</span>
       </section>
@@ -165,7 +165,7 @@ export function NotificationSettings({
             <p>Recipients</p>
             <h2>Notification inboxes</h2>
           </div>
-          <span>Har inbox ke liye required form categories select karein.</span>
+          <span>Select the form categories each inbox should receive.</span>
         </div>
 
         <div className={styles.recipientList}>

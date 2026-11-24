@@ -240,7 +240,7 @@ export function ResourceManager({
     const result = await response.json();
     setBusy(false);
     if (!response.ok) {
-      setMessage(result.error || "Record save nahi ho saka.");
+      setMessage(result.error || "The record could not be saved.");
       return;
     }
     setRows((current) =>
@@ -248,14 +248,14 @@ export function ResourceManager({
     );
     setEditorOpen(false);
     setEditing(null);
-    setMessage("Record successfully save ho gaya.");
+    setMessage("Record saved successfully.");
   }
 
   async function remove(row: Row) {
-    if (!window.confirm("Is record ko permanently delete karna hai?")) return;
+    if (!window.confirm("Permanently delete this record?")) return;
     const response = await fetch(`/api/admin/${endpointSection}/${row.id}`, { method: "DELETE" });
     if (response.ok) setRows((current) => current.filter((item) => item.id !== row.id));
-    else setMessage("Record delete nahi ho saka.");
+    else setMessage("The record could not be deleted.");
   }
 
   async function updateStatus(row: Row, status: string) {
@@ -276,11 +276,11 @@ export function ResourceManager({
     const result = await response.json();
     setBusy(false);
     if (!response.ok) {
-      setMessage(result.error || "User approve nahi ho saka.");
+      setMessage(result.error || "The user could not be approved.");
       return;
     }
     setRows((current) => current.map((item) => item.id === row.id ? result : item));
-    setMessage(`${result.email} ka dashboard access approve ho gaya.`);
+    setMessage(`${result.email} has been approved for dashboard access.`);
   }
 
   async function upload(event: React.FormEvent<HTMLFormElement>) {
@@ -444,7 +444,7 @@ export function ResourceManager({
                 ))}
               </tbody>
             </table>
-            {!rows.length ? <div className={styles.empty}>Is section mein abhi koi record nahi hai.</div> : null}
+            {!rows.length ? <div className={styles.empty}>There are no records in this section yet.</div> : null}
           </div>
         </section>
       )}

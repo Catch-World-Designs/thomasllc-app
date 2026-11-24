@@ -21,13 +21,13 @@ export async function POST(request: NextRequest) {
       },
     });
     if (!result.sent) {
-      return NextResponse.json({ error: result.reason || "Test email send nahi hui." }, { status: 503 });
+      return NextResponse.json({ error: result.reason || "Test email could not be sent." }, { status: 503 });
     }
     return NextResponse.json({ ok: true });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: "Valid email enter karein." }, { status: 400 });
+      return NextResponse.json({ error: "Enter a valid email." }, { status: 400 });
     }
-    return NextResponse.json({ error: "Test email send nahi hui." }, { status: 500 });
+    return NextResponse.json({ error: "Test email could not be sent." }, { status: 500 });
   }
 }

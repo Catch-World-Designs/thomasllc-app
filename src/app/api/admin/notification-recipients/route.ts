@@ -43,8 +43,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(recipient, { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return NextResponse.json({ error: "Valid notification email enter karein." }, { status: 400 });
+      return NextResponse.json({ error: "Enter a valid notification email." }, { status: 400 });
     }
-    return NextResponse.json({ error: "Email pehle se configured ho sakta hai." }, { status: 409 });
+    return NextResponse.json({ error: "This email may already be configured." }, { status: 409 });
   }
 }

@@ -1,9 +1,10 @@
+import { siteConfig } from "@/lib/site";
 import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 function loginRedirect(request: NextRequest, verification: string) {
-  return NextResponse.redirect(new URL(`/admin/login?verification=${verification}`, request.url));
+  return NextResponse.redirect(new URL(`/admin/login?verification=${verification}`, siteConfig.url));
 }
 
 export async function GET(request: NextRequest) {

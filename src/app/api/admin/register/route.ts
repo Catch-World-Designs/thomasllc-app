@@ -98,21 +98,21 @@ export async function POST(request: NextRequest) {
     const delivery = await sendVerificationEmail({ name: cleanText(input.name), email, token });
     if (!delivery.sent) {
       return NextResponse.json({
-        error: "Account request save ho gayi, lekin verification email send nahi hui. Please try registration again shortly.",
+        error: "Your account request was saved, but the verification email could not be sent. Please try registering again shortly.",
       }, { status: 503 });
     }
 
     return NextResponse.json({
       ok: true,
-      message: "Verification email send ho gayi. Email verify karne ke baad admin approval required hoga.",
+      message: "Verification email sent. After you verify your email, an administrator must approve your account.",
     }, { status: 201 });
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({
-        error: "Password 12+ characters ho aur uppercase, lowercase, number aur symbol contain kare.",
+        error: "Password must be at least 8 characters and include a letter and a number.",
       }, { status: 400 });
     }
     console.error("Admin registration error", error);
-    return NextResponse.json({ error: "Registration request process nahi ho saki." }, { status: 500 });
+    return NextResponse.json({ error: "The registration request could not be processed." }, { status: 500 });
   }
 }

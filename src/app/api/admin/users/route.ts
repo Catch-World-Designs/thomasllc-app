@@ -47,9 +47,9 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json({
-        error: "Valid details dein. Password 12+ characters with uppercase, lowercase, number aur symbol hona chahiye.",
+        error: "Enter valid details. Password must be at least 8 characters and include a letter and a number.",
       }, { status: 400 });
     }
-    return NextResponse.json({ error: "User create nahi ho saka. Email pehle se use ho sakta hai." }, { status: 500 });
+    return NextResponse.json({ error: "The user could not be created. The email may already be in use." }, { status: 500 });
   }
 }

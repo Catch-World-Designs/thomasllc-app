@@ -10,15 +10,15 @@ export const metadata: Metadata = { title: "Admin Login", robots: { index: false
 const verificationMessages: Record<string, { type: "success" | "error"; text: string }> = {
   "pending-approval": {
     type: "success",
-    text: "Email verify ho gayi. Ab existing administrator approval ke baad aap sign in kar sakenge.",
+    text: "Your email is verified. You can sign in once an existing administrator approves your account.",
   },
   expired: {
     type: "error",
-    text: "Verification link expire ho chuka hai. Registration dobara submit karke naya link mangwayein.",
+    text: "This verification link has expired. Submit the registration again to receive a new link.",
   },
   invalid: {
     type: "error",
-    text: "Verification link invalid ya pehle use ho chuka hai.",
+    text: "This verification link is invalid or has already been used.",
   },
 };
 

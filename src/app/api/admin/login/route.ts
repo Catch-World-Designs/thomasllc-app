@@ -3,9 +3,25 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { createSessionToken, SESSION_COOKIE } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { isAllowedOrigin, isJsonRequest, rateLimit, requestWithinLimit, verifyRecaptcha } from "@/lib/security";
+import {
+  clearRateLimit, getClientIp, isAllowedOrigin, isJsonRequest, isRateLimited, recordRateFailure,
+  requestWithinLimit, verifyRecaptcha,
+} from "@/lib/security";
 
 const DUMMY_PASSWORD_HASH = "$2b$12$28UP8d8pvRL76Qgl4K3Ynu0lqn/E8sRpPwl9Usw4h1nKaZURg60Ky";
+
+// Only failed sign-ins count, and a successful sign-in resets the counters.
+const LOGIN_WINDOW_MS = 15 * 60_000;
+const MAX_FAILURES_PER_IP = 15;
+const MAX_FAILURES_PER_ACCOUNT = 10;
+
+function tooManyAttempts(retryAfter: number) {
+  const minutes = Math.max(1, Math.ceil(retryAfter / 60));
+  return NextResponse.json(
+    { error: `Too many failed sign-in attempts. Please try again in about ${minutes} minute${minutes === 1 ? "" : "s"}.` },
+    { status: 429, headers: { "Retry-After": String(retryAfter) } },
+  );
+}
 
 const schema = z.object({
   email: z.string().email(),
@@ -20,17 +36,14 @@ export async function POST(request: NextRequest) {
   if (!isJsonRequest(request) || !requestWithinLimit(request, 16 * 1024)) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
-  const limit = rateLimit(request, "admin-login", 5, 15 * 60_000);
-  if (!limit.allowed) return NextResponse.json({ error: "Too many login attempts. Try again later." }, { status: 429 });
+  const ip = getClientIp(request);
+  const ipLimit = isRateLimited("admin-login", ip, MAX_FAILURES_PER_IP);
+  if (ipLimit.limited) return tooManyAttempts(ipLimit.retryAfter);
   try {
     const input = schema.parse(await request.json());
-    const accountLimit = rateLimit(request, "admin-login-account", 8, 30 * 60_000, input.email.toLowerCase());
-    if (!accountLimit.allowed) {
-      return NextResponse.json(
-        { error: "Too many login attempts. Try again later." },
-        { status: 429, headers: { "Retry-After": String(accountLimit.retryAfter) } },
-      );
-    }
+    const accountKey = input.email.toLowerCase();
+    const accountLimit = isRateLimited("admin-login-account", accountKey, MAX_FAILURES_PER_ACCOUNT);
+    if (accountLimit.limited) return tooManyAttempts(accountLimit.retryAfter);
     const captcha = await verifyRecaptcha(request, input.captchaToken, "admin_login");
     if (!captcha.success) {
       return NextResponse.json({ error: "Please complete the reCAPTCHA verification." }, { status: 400 });
@@ -38,6 +51,8 @@ export async function POST(request: NextRequest) {
     const user = await prisma.user.findUnique({ where: { email: input.email.toLowerCase() } });
     const passwordMatches = await bcrypt.compare(input.password, user?.passwordHash ?? DUMMY_PASSWORD_HASH);
     if (!user || !passwordMatches) {
+      recordRateFailure("admin-login", ip, LOGIN_WINDOW_MS);
+      recordRateFailure("admin-login-account", accountKey, LOGIN_WINDOW_MS);
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
     }
     if (user.approvalStatus === "PENDING_EMAIL") {
@@ -59,6 +74,8 @@ export async function POST(request: NextRequest) {
       role: user.role,
       version: user.sessionVersion,
     });
+    clearRateLimit("admin-login", ip);
+    clearRateLimit("admin-login-account", accountKey);
     await prisma.activityLog.create({ data: { userId: user.id, action: "LOGIN", resource: "admin" } });
     const response = NextResponse.json({ ok: true });
     response.cookies.set(SESSION_COOKIE, token, {

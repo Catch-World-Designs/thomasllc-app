@@ -49,6 +49,33 @@ export function rateLimit(
   };
 }
 
+function rateKey(scope: string, identifier: string) {
+  return `${scope}:${identifier.slice(0, 180)}`;
+}
+
+/** Check a failure counter without incrementing it. */
+export function isRateLimited(scope: string, identifier: string, limit: number) {
+  const now = Date.now();
+  const entry = rateStore.get(rateKey(scope, identifier));
+  if (!entry || entry.resetAt <= now || entry.count < limit) return { limited: false, retryAfter: 0 };
+  return { limited: true, retryAfter: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)) };
+}
+
+/** Count one failure (e.g. a wrong password) inside a rolling window. */
+export function recordRateFailure(scope: string, identifier: string, windowMs: number) {
+  const key = rateKey(scope, identifier);
+  const now = Date.now();
+  pruneRateStore(now);
+  const entry = rateStore.get(key);
+  if (!entry || entry.resetAt <= now) rateStore.set(key, { count: 1, resetAt: now + windowMs });
+  else entry.count += 1;
+}
+
+/** Forget a counter, e.g. after a successful sign-in. */
+export function clearRateLimit(scope: string, identifier: string) {
+  rateStore.delete(rateKey(scope, identifier));
+}
+
 export function isAllowedOrigin(request: NextRequest) {
   const origin = request.headers.get("origin");
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;

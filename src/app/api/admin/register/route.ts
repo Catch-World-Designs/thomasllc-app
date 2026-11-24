@@ -29,14 +29,14 @@ export async function POST(request: NextRequest) {
   if (!isJsonRequest(request) || !requestWithinLimit(request, 20 * 1024)) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
-  const limit = rateLimit(request, "admin-register", 4, 30 * 60_000);
+  const limit = rateLimit(request, "admin-register", 10, 30 * 60_000);
   if (!limit.allowed) {
     return NextResponse.json({ error: "Too many registration attempts. Please try again later." }, { status: 429 });
   }
 
   try {
     const input = schema.parse(await request.json());
-    const accountLimit = rateLimit(request, "admin-register-account", 3, 24 * 60 * 60_000, input.email.toLowerCase());
+    const accountLimit = rateLimit(request, "admin-register-account", 6, 24 * 60 * 60_000, input.email.toLowerCase());
     if (!accountLimit.allowed) {
       return NextResponse.json(
         { error: "Registration email recently sent. Please check your inbox or try again later." },

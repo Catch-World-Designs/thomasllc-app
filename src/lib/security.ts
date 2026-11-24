@@ -64,7 +64,10 @@ export function isAllowedOrigin(request: NextRequest) {
 
 export function requestWithinLimit(request: NextRequest, maximumBytes: number) {
   const raw = request.headers.get("content-length");
-  if (!raw) return process.env.NODE_ENV !== "production";
+  if (!raw) {
+    if (!request.headers.get("transfer-encoding")) return true;
+    return process.env.NODE_ENV !== "production";
+  }
   const length = Number(raw);
   return Number.isFinite(length) && length >= 0 && length <= maximumBytes;
 }

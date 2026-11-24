@@ -33,7 +33,12 @@ function requestSizeLimit(pathname: string) {
 
 function isRequestSizeAllowed(request: NextRequest) {
   const rawLength = request.headers.get("content-length");
-  if (!rawLength) return process.env.NODE_ENV !== "production";
+  if (!rawLength) {
+    // A request body must be announced with Content-Length or Transfer-Encoding.
+    // Neither header means there is no body (e.g. an Approve PATCH or a DELETE).
+    if (!request.headers.get("transfer-encoding")) return true;
+    return process.env.NODE_ENV !== "production";
+  }
 
   const contentLength = Number(rawLength);
   return (

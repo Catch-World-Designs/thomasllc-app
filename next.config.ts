@@ -12,7 +12,14 @@ function withBundleAnalyzer(config: NextConfig): NextConfig {
   }
 }
 
+// On shared hosting devDependencies (typescript, eslint, @types/*) may not be
+// installed. Build there with SKIP_BUILD_CHECKS=1; CI/local builds still check
+// types and lint (run `npm run typecheck` before pushing).
+const skipBuildChecks = process.env.SKIP_BUILD_CHECKS === "1";
+
 const nextConfig: NextConfig = {
+  typescript: { ignoreBuildErrors: skipBuildChecks },
+  eslint: { ignoreDuringBuilds: skipBuildChecks },
   productionBrowserSourceMaps: false,
   outputFileTracingRoot: process.cwd(),
   compress: true,

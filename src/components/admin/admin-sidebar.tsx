@@ -26,7 +26,7 @@ const links = [
   { label: "Pages", href: "/admin/pages", icon: FileText },
   { label: "Projects", href: "/admin/projects", icon: Building2 },
   { label: "Portfolio", href: "/admin/portfolio", icon: Landmark },
-  { label: "News & Media", href: "/admin/news", icon: Newspaper },
+  { label: "Blog Posts", href: "/admin/news", icon: Newspaper },
   { label: "Companies", href: "/admin/companies", icon: BriefcaseBusiness },
   { label: "Contact Inquiries", href: "/admin/contact-inquiries", icon: Mail },
   { label: "Investor Inquiries", href: "/admin/investor-inquiries", icon: Users },
@@ -54,7 +54,7 @@ export function AdminSidebar({ name, role }: { name: string; role: string }) {
         <div>Thomas J Everette<small>Administration</small></div>
       </Link>
       <nav aria-label="Administration">
-        {links.map((item) => {
+        {links.filter((item) => role !== "EDITOR" || ["/admin/news", "/admin/media"].includes(item.href)).map((item) => {
           const Icon = item.icon;
           const active = pathname === item.href;
           return (

@@ -7,12 +7,16 @@ import {
   Users,
 } from "lucide-react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
+  const session = await getSession();
+  if (session?.role === "EDITOR") redirect("/admin/news");
   const [contacts, investors, properties, publishedNews, drafts, activity] = await Promise.all([
     prisma.contactInquiry.count(),
     prisma.investorInquiry.count(),

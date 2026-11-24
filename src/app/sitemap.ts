@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
 import { pageContent } from "@/lib/content";
-import { getAllNewsArticles } from "@/lib/news-data";
+import { getAllPosts } from "@/lib/blog";
 import { siteConfig } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -62,9 +64,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: page.slug === "about" ? 0.9 : 0.75,
     }));
 
-  const newsArticles = getAllNewsArticles().map((article) => ({
+  const posts = await getAllPosts();
+  const newsArticles = posts.filter((article) => !article.seo.noindex).map((article) => ({
     url: `${baseUrl}/news/${article.slug}`,
-    lastModified: new Date(article.publishedAt),
+    lastModified: new Date(article.updatedAt),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

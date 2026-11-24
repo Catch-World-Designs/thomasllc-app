@@ -78,6 +78,10 @@ const schemas = {
   }).strict(),
 };
 
+export const newsCreateSchema = schemas.news.partial({
+  featuredImage: true, author: true, seoTitle: true, seoDescription: true, content: true,
+}).extend({ status: status.default("DRAFT") });
+
 export type AdminResource = keyof typeof schemas;
 
 export function isAdminResource(value: string): value is AdminResource {

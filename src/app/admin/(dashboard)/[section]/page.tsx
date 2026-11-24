@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { NotificationSettings } from "@/components/admin/notification-settings";
+import { BlogManager } from "@/components/admin/blog-manager";
+import { getSession } from "@/lib/auth";
 import { ResourceManager } from "@/components/admin/resource-manager";
 import { prisma } from "@/lib/prisma";
 
@@ -100,6 +102,19 @@ export default async function AdminSectionPage({
   const { section } = await params;
   const details = sections[section];
   if (!details) notFound();
+  const session = await getSession();
+  if (session?.role === "EDITOR" && !["news", "media"].includes(section)) notFound();
+
+  if (section === "news") {
+    const posts = await prisma.newsPost.findMany({ orderBy: { updatedAt: "desc" } });
+    return (
+      <BlogManager
+        initialPosts={JSON.parse(JSON.stringify(posts))}
+        authorName={session?.name || "Thomas Everette Jr., LLC"}
+        readOnly={session?.role === "VIEWER"}
+      />
+    );
+  }
 
   if (section === "settings") {
     const recipients = await prisma.notificationRecipient.findMany({ orderBy: { createdAt: "asc" } });

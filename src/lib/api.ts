@@ -30,12 +30,18 @@ export function publicMutationGuard(
   return null;
 }
 
-export async function requireAdmin(edit = false) {
+/** Resources the limited EDITOR (SEO/blog) role may work with. */
+export const EDITOR_RESOURCES = new Set(["news", "media"]);
+
+export async function requireAdmin(edit = false, resource?: string) {
   const session = await getSession();
   if (!session) {
     return { session: null, response: NextResponse.json({ error: "Unauthorized." }, { status: 401 }) };
   }
   if (edit && session.role === "VIEWER") {
+    return { session, response: NextResponse.json({ error: "Insufficient permissions." }, { status: 403 }) };
+  }
+  if (session.role === "EDITOR" && (!resource || !EDITOR_RESOURCES.has(resource))) {
     return { session, response: NextResponse.json({ error: "Insufficient permissions." }, { status: 403 }) };
   }
   return { session, response: null };

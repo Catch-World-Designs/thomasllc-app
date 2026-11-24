@@ -10,7 +10,7 @@ import { extensionForType, fileSignatureMatches, safeOriginalName } from "@/lib/
 export const runtime = "nodejs";
 
 export async function POST(request: NextRequest) {
-  const auth = await requireAdmin(true);
+  const auth = await requireAdmin(true, "media");
   if (auth.response) return auth.response;
   const form = await request.formData();
   const file = form.get("file");

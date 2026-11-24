@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import type { Prisma } from "@prisma/client";
+import { newsCreateSchema } from "@/lib/admin-resource-security";
 import { requireAdmin } from "@/lib/api";
 import { prisma } from "@/lib/prisma";
 
@@ -19,17 +21,17 @@ function list(resource: string) {
 }
 
 export async function GET(_: NextRequest, { params }: { params: Promise<{ resource: string }> }) {
-  const auth = await requireAdmin();
-  if (auth.response) return auth.response;
   const { resource } = await params;
+  const auth = await requireAdmin(false, resource);
+  if (auth.response) return auth.response;
   if (!allowed.has(resource)) return NextResponse.json({ error: "Unknown resource." }, { status: 404 });
   return NextResponse.json(await list(resource));
 }
 
 export async function POST(request: NextRequest, { params }: { params: Promise<{ resource: string }> }) {
-  const auth = await requireAdmin(true);
-  if (auth.response) return auth.response;
   const { resource } = await params;
+  const auth = await requireAdmin(true, resource);
+  if (auth.response) return auth.response;
   if (!allowed.has(resource)) return NextResponse.json({ error: "Unknown resource." }, { status: 404 });
   try {
     const input = base.parse(await request.json());
@@ -65,23 +67,27 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           },
         });
         break;
-      case "news":
+      case "news": {
+        const news = newsCreateSchema.parse(input);
         record = await prisma.newsPost.create({
           data: {
-            title: text.parse(input.title),
-            slug: text.parse(input.slug),
-            excerpt: text.parse(input.excerpt),
-            content: input.content || {},
-            featuredImage: String(input.featuredImage || ""),
-            category: text.parse(input.category),
-            author: text.parse(input.author || auth.session?.name || "Thomas Everette Jr., LLC"),
-            status: input.status === "PUBLISHED" ? "PUBLISHED" : "DRAFT",
-            seoTitle: text.parse(input.seoTitle || input.title),
-            seoDescription: text.parse(input.seoDescription || input.excerpt),
-            publishedAt: input.status === "PUBLISHED" ? new Date() : null,
+            title: news.title,
+            slug: news.slug,
+            excerpt: news.excerpt,
+            content: (news.content ?? {}) as Prisma.InputJsonValue,
+            featuredImage: news.featuredImage || "",
+            category: news.category,
+            author: news.author || auth.session?.name || "Thomas Everette Jr., LLC",
+            status: news.status,
+            seoTitle: news.seoTitle || news.title,
+            seoDescription: news.seoDescription || news.excerpt,
+            publishedAt: news.publishedAt
+              ? new Date(news.publishedAt)
+              : news.status === "PUBLISHED" ? new Date() : null,
           },
         });
         break;
+      }
       case "portfolio":
         record = await prisma.portfolioItem.create({
           data: {
@@ -111,6 +117,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     });
     return NextResponse.json(record, { status: 201 });
   } catch (error) {
+    if ((error as { code?: string })?.code === "P2002") {
+      return NextResponse.json({ error: "Is URL slug ki post pehle se maujood hai. Doosra slug chunein." }, { status: 409 });
+    }
     if (error instanceof z.ZodError) return NextResponse.json({ error: "Complete all required fields." }, { status: 400 });
     console.error(`Create ${resource} error`, error);
     return NextResponse.json({ error: "Record could not be created." }, { status: 500 });

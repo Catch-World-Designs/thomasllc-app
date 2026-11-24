@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal } from "@/components/ui/reveal";
-import { getAllNewsArticles } from "@/lib/news-data";
+import { getAllPosts } from "@/lib/blog";
 import { imageLibrary, siteConfig } from "@/lib/site";
 import styles from "./news.module.css";
 
@@ -29,8 +29,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function NewsPage() {
-  const articles = getAllNewsArticles();
+export const dynamic = "force-dynamic";
+
+export default async function NewsPage() {
+  const articles = await getAllPosts();
 
   return (
     <>
@@ -69,6 +71,7 @@ export default function NewsPage() {
                       src={article.featuredImage}
                       alt={article.imageAlt}
                       fill
+                      unoptimized={article.featuredImage.startsWith("/uploads/")}
                       sizes="(max-width: 900px) 100vw, 33vw"
                     />
                   </div>

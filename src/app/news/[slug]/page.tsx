@@ -5,7 +5,8 @@ import Link from "next/link";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal } from "@/components/ui/reveal";
-import { getAllNewsArticles, getNewsArticleBySlug } from "@/lib/news-data";
+import { getAllPosts, getPostBySlug } from "@/lib/blog";
+import { Markdown } from "@/components/site/markdown";
 import { imageLibrary, siteConfig } from "@/lib/site";
 import { serializeJsonLd } from "@/components/site/json-ld";
 import styles from "../news.module.css";
@@ -14,20 +15,19 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateStaticParams() {
-  const articles = getAllNewsArticles();
-  return articles.map((article) => ({ slug: article.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const article = getNewsArticleBySlug(slug);
+  const article = await getPostBySlug(slug);
   if (!article) return {};
 
   return {
     title: article.seoTitle || article.title,
     description: article.seoDescription,
-    alternates: { canonical: `/news/${article.slug}` },
+    alternates: { canonical: article.seo.canonicalUrl || `/news/${article.slug}` },
+    keywords: article.seo.keywords || article.seo.focusKeyword || undefined,
+    robots: article.seo.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       title: article.title,
       description: article.seoDescription,
@@ -35,20 +35,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       publishedTime: article.publishedAt,
       authors: [article.author],
-      images: [{ url: article.featuredImage }],
+      images: [{ url: article.seo.ogImage || article.featuredImage }],
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.seoDescription,
-      images: [article.featuredImage],
+      images: [article.seo.ogImage || article.featuredImage],
     },
   };
 }
 
 export default async function NewsArticlePage({ params }: Props) {
   const { slug } = await params;
-  const article = getNewsArticleBySlug(slug);
+  const article = await getPostBySlug(slug);
   if (!article) notFound();
 
   const articleSchema = {
@@ -58,7 +58,7 @@ export default async function NewsArticlePage({ params }: Props) {
     description: article.seoDescription,
     image: [`${siteConfig.url}${article.featuredImage}`],
     datePublished: article.publishedAt,
-    dateModified: article.publishedAt,
+    dateModified: article.updatedAt,
     author: {
       "@type": "Person",
       name: article.author,
@@ -122,6 +122,7 @@ export default async function NewsArticlePage({ params }: Props) {
                 alt={article.imageAlt}
                 fill
                 priority
+                unoptimized={article.featuredImage.startsWith("/uploads/")}
                 sizes="(max-width: 1040px) 100vw, 1040px"
               />
             </div>
@@ -134,11 +135,12 @@ export default async function NewsArticlePage({ params }: Props) {
       <article className={styles.articleBodySection}>
         <div className={styles.articleContainer}>
           <Reveal>
-            {article.content.lead ? (
-              <p className={styles.articleLead}>{article.content.lead}</p>
+            {article.legacyContent?.lead ? (
+              <p className={styles.articleLead}>{article.legacyContent.lead}</p>
             ) : null}
             <div className={styles.articleContent}>
-              {article.content.sections.map((section, idx) => (
+              {article.markdown ? <Markdown source={article.markdown} /> : null}
+              {article.legacyContent?.sections.map((section, idx) => (
                 <div key={idx}>
                   {section.heading ? <h2>{section.heading}</h2> : null}
                   {section.paragraphs.map((p, pIdx) => (
@@ -148,11 +150,11 @@ export default async function NewsArticlePage({ params }: Props) {
               ))}
             </div>
 
-            {article.content.keyTakeaways && article.content.keyTakeaways.length > 0 ? (
+            {article.legacyContent?.keyTakeaways && article.legacyContent.keyTakeaways.length > 0 ? (
               <div className={styles.keyTakeaways}>
                 <h3>Key Takeaways</h3>
                 <ul>
-                  {article.content.keyTakeaways.map((item, i) => (
+                  {article.legacyContent.keyTakeaways.map((item, i) => (
                     <li key={i}>{item}</li>
                   ))}
                 </ul>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ChevronRight } from "lucide-react";
 import { CtaBand } from "@/components/site/cta-band";
 import { Reveal } from "@/components/ui/reveal";
-import { getAllPosts, getPostBySlug } from "@/lib/blog";
+import { getPostBySlug } from "@/lib/blog";
 import { Markdown } from "@/components/site/markdown";
 import { imageLibrary, siteConfig } from "@/lib/site";
 import { serializeJsonLd } from "@/components/site/json-ld";
@@ -23,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!article) return {};
 
   return {
-    title: article.seoTitle || article.title,
+    // Editor-written posts use the exact meta title the SEO editor typed (no site-name suffix).
+    title: article.markdown ? { absolute: article.seoTitle || article.title } : article.seoTitle || article.title,
     description: article.seoDescription,
     alternates: { canonical: article.seo.canonicalUrl || `/news/${article.slug}` },
     keywords: article.seo.keywords || article.seo.focusKeyword || undefined,
@@ -161,7 +162,8 @@ export default async function NewsArticlePage({ params }: Props) {
               </div>
             ) : null}
 
-            {/* Author Box */}
+            {/* Author Box (founder bio only for posts authored by the founder) */}
+            {!article.markdown || /everette/i.test(article.author) ? (
             <div className={styles.articleAuthorBox}>
               <div className={styles.authorAvatar}>
                 <Image src={imageLibrary.founderOffice} alt={article.author} fill sizes="72px" />
@@ -179,6 +181,7 @@ export default async function NewsArticlePage({ params }: Props) {
                 </p>
               </div>
             </div>
+            ) : null}
 
             <div style={{ marginTop: 40 }}>
               <Link href="/news" className="button button-outline">

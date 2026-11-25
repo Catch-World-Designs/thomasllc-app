@@ -12,7 +12,7 @@ featuredImage: /images/real-estate-investment-north-carolina.webp
 imageAlt: Real estate investor in a navy blazer standing outside a historic downtown building with U.S. and North Carolina flags
 ---
 
-Imagine an investor from out of state, whose returns have plateaued at home and is now considering investing in Raleigh, Charlotte, or even an up-and-coming area by the coast. Imagine the landowner in eastern North Carolina that questions whether his/her piece of land might hold potential. In essence, both are asking the same question: Is North Carolina still a wise place for investments?
+Imagine an out-of-state investor whose returns have plateaued in their local market and who is now exploring new investment opportunities in Raleigh, Charlotte, or one of North Carolina's emerging coastal communities. Now imagine a landowner in eastern North Carolina who wonders whether their property holds untapped potential. At their core, both are asking the same question: Is North Carolina still a smart place to invest?
 
 It's a valid question. North Carolina has undergone rapid expansion, but expansion does not make it work. Differences between metropolitan areas and rural towns exist, as well as differences in risk among the types of properties. Cost of financing, regulations, and renter demand make each transaction different. Wise investors will consider such things.
 

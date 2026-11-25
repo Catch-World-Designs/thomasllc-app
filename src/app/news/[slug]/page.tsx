@@ -127,7 +127,6 @@ export default async function NewsArticlePage({ params }: Props) {
                 sizes="(max-width: 1040px) 100vw, 1040px"
               />
             </div>
-            <span className={styles.articleImageCaption}>{article.imageAlt}</span>
           </Reveal>
         </div>
       </section>

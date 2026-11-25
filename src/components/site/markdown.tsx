@@ -73,7 +73,6 @@ export function Markdown({ source }: { source: string }) {
           <figure key={k}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={image[1]} loading="lazy" style={{ width: "100%", height: "auto" }} />
-            {image[1] ? <figcaption>{image[1]}</figcaption> : null}
           </figure>,
         );
       }

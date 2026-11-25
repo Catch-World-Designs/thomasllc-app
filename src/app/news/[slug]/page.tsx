@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ChevronRight } from "lucide-react";
@@ -10,6 +9,7 @@ import { Markdown } from "@/components/site/markdown";
 import { imageLibrary, siteConfig } from "@/lib/site";
 import { serializeJsonLd } from "@/components/site/json-ld";
 import styles from "../news.module.css";
+import { FocalImage } from "@/components/ui/focal-image";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -118,10 +118,9 @@ export default async function NewsArticlePage({ params }: Props) {
         <div className="container" style={{ maxWidth: 1040 }}>
           <Reveal>
             <div className={styles.articleFeaturedImage}>
-              <Image
+              <FocalImage
                 src={article.featuredImage}
                 alt={article.imageAlt}
-                fill
                 priority
                 unoptimized={article.featuredImage.startsWith("/uploads/")}
                 sizes="(max-width: 1040px) 100vw, 1040px"
@@ -165,7 +164,7 @@ export default async function NewsArticlePage({ params }: Props) {
             {!article.markdown || /everette/i.test(article.author) ? (
             <div className={styles.articleAuthorBox}>
               <div className={styles.authorAvatar}>
-                <Image src={imageLibrary.founderOffice} alt={article.author} fill sizes="72px" />
+                <FocalImage src={imageLibrary.founderOffice} alt={article.author} sizes="72px" />
               </div>
               <div className={styles.authorInfo}>
                 <h4>{article.author}</h4>

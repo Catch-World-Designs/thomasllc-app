@@ -144,10 +144,6 @@
   background-repeat: no-repeat;
 }
 
-.founderPortraitImage img {
-  object-position: 88% center;
-}
-
 .projectPromotionalImage {
   background-position: 100% center;
 }
@@ -315,10 +311,6 @@
 
   .founderPortraitImage {
     background-position: 82% center;
-  }
-
-  .founderPortraitImage img {
-    object-position: 82% center;
   }
 
   .item {

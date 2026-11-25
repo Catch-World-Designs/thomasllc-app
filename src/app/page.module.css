@@ -92,7 +92,6 @@
 .leadershipImage img {
   border-radius: inherit;
   object-fit: cover;
-  object-position: center 28%;
 }
 
 .leadershipImageLink {

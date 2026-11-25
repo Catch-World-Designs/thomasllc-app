@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { CtaBand } from "@/components/site/cta-band";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/ui/reveal";
@@ -7,6 +6,7 @@ import { LinkButton } from "@/components/ui/link-button";
 import { imageLibrary, siteConfig } from "@/lib/site";
 import { serializeJsonLd } from "@/components/site/json-ld";
 import styles from "./profile.module.css";
+import { FocalImage } from "@/components/ui/focal-image";
 
 export const metadata: Metadata = {
   title: "Thomas Everette Jr. | North Carolina Real Estate Investor & Entrepreneur",
@@ -100,15 +100,14 @@ export default function ThomasEveretteJrPage() {
         <div className="container">
           <div className={styles.leadershipGrid}>
             <Reveal className={styles.leadershipImageWrapper}>
-              <Image
-                src={imageLibrary.leadershipLegacy}
-                alt="Thomas Everette Jr. and Tamia D. Everette reviewing architectural plans, representing family leadership, real estate development, and legacy"
-                width={1280}
-                height={720}
-                quality={90}
-                className={styles.leadershipImage}
-                sizes="(max-width: 900px) 100vw, 55vw"
-              />
+              <div className={styles.leadershipImage}>
+                <FocalImage
+                  src={imageLibrary.leadershipLegacy}
+                  alt="Thomas Everette Jr. and Tamia D. Everette reviewing architectural plans, representing family leadership, real estate development, and legacy"
+                  quality={90}
+                  sizes="(max-width: 900px) 100vw, 55vw"
+                />
+              </div>
               <span className={styles.leadershipCaption}>
                 Tamia D. Everette & Thomas Everette Jr. · Real Estate Leadership & Legacy
               </span>
@@ -155,7 +154,7 @@ export default function ThomasEveretteJrPage() {
             </Reveal>
             <Reveal className={styles.storyImageWrapper} delay={0.08}>
               <div className={styles.storyImage}>
-                <Image src={imageLibrary.founderTanBlazer} alt="Thomas Everette Jr. representing operational discipline and business leadership" fill sizes="(max-width: 900px) 100vw, 40vw" />
+                <FocalImage src={imageLibrary.founderTanBlazer} alt="Thomas Everette Jr. representing operational discipline and business leadership" sizes="(max-width: 900px) 100vw, 40vw" />
               </div>
             </Reveal>
           </div>
@@ -183,7 +182,7 @@ export default function ThomasEveretteJrPage() {
             </Reveal>
             <Reveal className={styles.storyImageWrapper} delay={0.08}>
               <div className={`${styles.storyImage} ${styles.storyImageLandscape}`}>
-                <Image src={imageLibrary.boardroom} alt="Executive boardroom reflecting strategic planning and corporate governance" fill sizes="(max-width: 900px) 100vw, 40vw" />
+                <FocalImage src={imageLibrary.boardroom} alt="Executive boardroom reflecting strategic planning and corporate governance" sizes="(max-width: 900px) 100vw, 40vw" />
               </div>
             </Reveal>
           </div>
@@ -210,7 +209,7 @@ export default function ThomasEveretteJrPage() {
             </Reveal>
             <Reveal className={styles.storyImageWrapper} delay={0.08}>
               <div className={`${styles.storyImage} ${styles.storyImageLandscape}`}>
-                <Image src={imageLibrary.commercial} alt="Commercial property acquisition and redevelopment project" fill sizes="(max-width: 900px) 100vw, 40vw" />
+                <FocalImage src={imageLibrary.commercial} alt="Commercial property acquisition and redevelopment project" sizes="(max-width: 900px) 100vw, 40vw" />
               </div>
             </Reveal>
           </div>
@@ -238,7 +237,7 @@ export default function ThomasEveretteJrPage() {
             </Reveal>
             <Reveal className={styles.storyImageWrapper} delay={0.08}>
               <div className={styles.storyImage}>
-                <Image src={imageLibrary.founderDevelopmentSite} alt="Thomas Everette Jr. reviewing architectural blueprints on an active development site" fill sizes="(max-width: 900px) 100vw, 40vw" />
+                <FocalImage src={imageLibrary.founderDevelopmentSite} alt="Thomas Everette Jr. reviewing architectural blueprints on an active development site" sizes="(max-width: 900px) 100vw, 40vw" />
               </div>
             </Reveal>
           </div>
@@ -265,7 +264,7 @@ export default function ThomasEveretteJrPage() {
             </Reveal>
             <Reveal className={styles.storyImageWrapper} delay={0.08}>
               <div className={`${styles.storyImage} ${styles.storyImageLandscape}`}>
-                <Image src={imageLibrary.waterfront} alt="Waterfront mixed-use development illustrating long-term asset management" fill sizes="(max-width: 900px) 100vw, 40vw" />
+                <FocalImage src={imageLibrary.waterfront} alt="Waterfront mixed-use development illustrating long-term asset management" sizes="(max-width: 900px) 100vw, 40vw" />
               </div>
             </Reveal>
           </div>
@@ -292,7 +291,7 @@ export default function ThomasEveretteJrPage() {
             </Reveal>
             <Reveal className={styles.storyImageWrapper} delay={0.08}>
               <div className={styles.storyImage}>
-                <Image src={imageLibrary.founderBrick} alt="Thomas Everette Jr. beside architectural brickwork representing structural strength" fill sizes="(max-width: 900px) 100vw, 40vw" />
+                <FocalImage src={imageLibrary.founderBrick} alt="Thomas Everette Jr. beside architectural brickwork representing structural strength" sizes="(max-width: 900px) 100vw, 40vw" />
               </div>
             </Reveal>
           </div>

@@ -131,16 +131,11 @@
 .storyImage img {
   border-radius: inherit;
   object-fit: cover;
-  object-position: center 12%;
 }
 
 .storyImageLandscape {
   aspect-ratio: 16 / 11;
   background-position: center center;
-}
-
-.storyImageLandscape img {
-  object-position: center center;
 }
 
 .storyCopy h2 {
@@ -243,7 +238,6 @@
   height: auto;
   max-height: 840px;
   object-fit: cover;
-  object-position: center 30%;
 }
 
 @media (max-width: 768px) {
@@ -253,7 +247,6 @@
 
   .executiveHeroImage {
     height: 480px;
-    object-position: center center;
   }
 }
 
@@ -276,10 +269,10 @@
 }
 
 .leadershipImage {
+  position: relative;
   width: 100%;
-  height: auto;
+  overflow: hidden;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
   border-radius: var(--section-image-radius);
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.14);
   border: 1px solid rgba(255, 196, 95, 0.28);

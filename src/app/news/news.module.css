@@ -20,7 +20,6 @@
 
 .newsHeroImage img {
   object-fit: cover;
-  object-position: center 18%;
 }
 
 .newsHeroImage::after {
@@ -95,7 +94,6 @@
 
 .articleImage img {
   object-fit: cover;
-  object-position: center 35%;
 }
 
 .articleCard:hover .articleImage {
@@ -234,7 +232,6 @@
 .articleFeaturedImage img {
   border-radius: inherit;
   object-fit: cover;
-  object-position: center 18%;
 }
 
 .articleImageCaption {
@@ -378,7 +375,6 @@
 .authorAvatar img {
   border-radius: inherit;
   object-fit: cover;
-  object-position: center 15%;
 }
 
 .authorInfo h4 {

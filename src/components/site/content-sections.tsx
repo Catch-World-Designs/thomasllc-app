@@ -1,8 +1,8 @@
 import { Check } from "lucide-react";
-import Image from "next/image";
 import type { ContentSection } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
 import styles from "./content-sections.module.css";
+import { FocalImage } from "@/components/ui/focal-image";
 
 function isPortraitImage(src?: string): boolean {
   if (!src) return false;
@@ -40,10 +40,9 @@ export function ContentSections({ sections }: { sections: ContentSection[] }) {
                       <div
                         className={`${styles.portraitImage} ${section.image?.includes("09_10_41") ? styles.founderPortraitImage : ""} ${section.image?.includes("project-media/06-") ? styles.projectPromotionalImage : ""}`}
                       >
-                        <Image
+                        <FocalImage
                           src={section.image!}
                           alt={section.imageAlt || section.title}
-                          fill
                           sizes="(max-width: 900px) 100vw, 50vw"
                         />
                       </div>
@@ -92,10 +91,9 @@ export function ContentSections({ sections }: { sections: ContentSection[] }) {
                       <div
                         className={`${styles.visualImage} ${section.image.includes("leadership") ? styles.leadershipVisual : ""}`}
                       >
-                        <Image
+                        <FocalImage
                           src={section.image}
                           alt={section.imageAlt || section.title}
-                          fill
                           sizes="(max-width: 900px) 100vw, 80vw"
                         />
                       </div>

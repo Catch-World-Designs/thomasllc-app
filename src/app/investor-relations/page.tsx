@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { InvestorForm } from "@/components/forms/investor-form";
 import { CtaBand } from "@/components/site/cta-band";
@@ -8,6 +7,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { LinkButton } from "@/components/ui/link-button";
 import { imageLibrary, siteConfig } from "@/lib/site";
 import styles from "../opportunity-pages.module.css";
+import { FocalImage } from "@/components/ui/focal-image";
 
 export const metadata: Metadata = {
   title: "Investor Relations",
@@ -86,10 +86,9 @@ export default function InvestorRelationsPage() {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 40, alignItems: "center" }}>
             <Reveal>
               <div style={{ position: "relative", width: "100%", aspectRatio: "4/5", borderRadius: "var(--section-image-radius)", overflow: "hidden", boxShadow: "var(--shadow)" }}>
-                <Image
+                <FocalImage
                   src={imageLibrary.founderOffice}
                   alt="Thomas J. Everette Jr. in executive office reviewing real estate investments"
-                  fill
                   sizes="(max-width: 900px) 100vw, 40vw"
                   style={{ objectFit: "cover" }}
                 />

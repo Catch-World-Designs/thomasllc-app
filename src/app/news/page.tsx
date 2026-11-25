@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/site/cta-band";
@@ -7,6 +6,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { getAllPosts } from "@/lib/blog";
 import { imageLibrary, siteConfig } from "@/lib/site";
 import styles from "./news.module.css";
+import { FocalImage } from "@/components/ui/focal-image";
 
 export const metadata: Metadata = {
   title: "News & Media",
@@ -40,10 +40,9 @@ export default async function NewsPage() {
         <div
           className={styles.newsHeroImage}
         >
-          <Image
+          <FocalImage
             src={imageLibrary.founderChicagoTrade}
             alt="Thomas Everette Jr. in front of the Chicago Board of Trade building"
-            fill
             priority
             sizes="(max-width: 900px) 58vw, 46vw"
           />
@@ -67,10 +66,9 @@ export default async function NewsPage() {
               <Link href={`/news/${article.slug}`} className={styles.articleCard} key={article.id}>
                 <div className={styles.articleImageWrapper}>
                   <div className={styles.articleImage}>
-                    <Image
+                    <FocalImage
                       src={article.featuredImage}
                       alt={article.imageAlt}
-                      fill
                       unoptimized={article.featuredImage.startsWith("/uploads/")}
                       sizes="(max-width: 900px) 100vw, 33vw"
                     />

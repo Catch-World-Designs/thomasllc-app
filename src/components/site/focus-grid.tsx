@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { focusAreas } from "@/lib/content";
 import { Reveal } from "@/components/ui/reveal";
 import styles from "./focus-grid.module.css";
+import { FocalImage } from "@/components/ui/focal-image";
 
 export function FocusGrid() {
   return (
@@ -12,7 +12,7 @@ export function FocusGrid() {
         <Reveal className={styles.reveal} delay={index * 0.05} key={area.title}>
           <Link className={styles.card} href={area.href}>
             <div className={styles.image}>
-              <Image src={area.image} alt={area.title} fill sizes="(max-width: 600px) 100vw, (max-width: 1040px) 50vw, 25vw" />
+              <FocalImage src={area.image} alt={area.title} sizes="(max-width: 600px) 100vw, (max-width: 1040px) 50vw, 25vw" />
             </div>
             <div className={styles.shade} />
             <span className={styles.number}>{area.number}</span>

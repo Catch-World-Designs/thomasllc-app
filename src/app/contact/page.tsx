@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ContactForm } from "@/components/forms/contact-form";
 import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { imageLibrary, siteConfig } from "@/lib/site";
 import styles from "../opportunity-pages.module.css";
+import { FocalImage } from "@/components/ui/focal-image";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -45,10 +45,9 @@ export default function ContactPage() {
             {/* Approachable Portrait */}
             <div style={{ marginBottom: 36 }}>
               <div style={{ position: "relative", width: "100%", aspectRatio: "4/5", borderRadius: "var(--section-image-radius)", overflow: "hidden", boxShadow: "var(--shadow)", marginBottom: 12 }}>
-                <Image
+                <FocalImage
                   src={imageLibrary.founderBrick}
                   alt="Thomas Everette Jr. wearing a burgundy polo shirt beside an architectural brick pillar"
-                  fill
                   sizes="(max-width: 900px) 100vw, 40vw"
                   style={{ objectFit: "cover", objectPosition: "center 18%" }}
                 />

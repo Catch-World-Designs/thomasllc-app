@@ -330,3 +330,23 @@ This handoff file is the current operational summary. If an older deployment doc
 - Do not commit secrets or production data.
 - Do not delete assets or server data without reference checks and backup confirmation.
 - Do not claim production is complete until the build, cPanel restart, sitemap/robots checks, HTTP status checks, and server-rendered metadata checks pass.
+
+## 13. Image positioning rules (read before touching any image)
+
+Photos of people were cropped badly again and again (heads cut off, subject off-centre, different on phone vs desktop) because every image had its own hand-tuned `object-position`. That is replaced by one system:
+
+- Every image that fills a box (what used to be `<Image fill />`) must use `<FocalImage />` from `src/components/ui/focal-image.tsx`. Do not use `next/image` with `fill` for page images, and do not write `object-position` in CSS for these images.
+- Every such photo must have an entry in `src/lib/image-focus.json`: natural size `w`/`h`, the focal point `x`/`y` (a fraction of the image that should sit in the centre of its frame) and, for people, a `face` box `[x1, y1, x2, y2]`. Look at the actual photo (a 10% grid helps) before choosing values.
+- The crop is computed in CSS (`img[data-focal]` in `src/app/globals.css`), so the subject stays centred in every frame size without JavaScript. If a layout needs the subject off-centre (for example text sits on the left), set `--ax` / `--ay` (0 to 1) on that image in CSS. Do not change `object-position`.
+- Replacing or adding a photo: update `image-focus.json` first.
+- Photos uploaded in the dashboard have no focal data; they use a safe default (`50% 30%`) and the checker skips `/uploads/`.
+
+**Check (run before every deploy and after any layout, hero, card or image change):**
+
+```bash
+npm run build && npm run start      # terminal 1
+npm run check:images                # terminal 2 (BASE_URL=http://localhost:3000 by default)
+```
+
+`scripts/check-images.mjs` opens every page in the sitemap at 9 screen widths (360 to 1920px), measures where each subject really lands, and fails if a face is cropped, a subject is not as centred as its frame allows, a cropped image is not registered or not using `FocalImage`, the registry size does not match the file, an image is broken, or a page scrolls sideways. Reports and screenshots of failures go to `tmp/image-check/`. Set `SHOTS=person` to also save screenshots of every person photo for a visual review, and `CHROME_PATH` if Chrome is installed somewhere unusual.
+

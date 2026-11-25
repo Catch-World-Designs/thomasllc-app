@@ -98,6 +98,35 @@ img {
   max-width: 100%;
 }
 
+/*
+ * Focal images (see src/components/ui/focal-image.tsx).
+ * The frame is a size container, so cqw/cqh are the frame's width/height. We scale the
+ * photo like `object-fit: cover`, then shift it so the registered subject (--fx, --fy)
+ * lands on the anchor (--ax, --ay, default centre), never leaving a gap at an edge.
+ */
+.focal-frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  container-type: size;
+}
+
+img[data-focal] {
+  object-fit: cover;
+  object-position: calc(var(--fx) * 100%) calc(var(--fy) * 100%);
+}
+
+@supports (width: 1cqw) {
+  img[data-focal] {
+    --iw: max(100cqw, calc(100cqh * var(--ar)));
+    --ih: max(100cqh, calc(100cqw / var(--ar)));
+    object-position:
+      clamp(calc(100cqw - var(--iw)), calc(var(--ax, 0.5) * 100cqw - var(--fx) * var(--iw)), 0px)
+      clamp(calc(100cqh - var(--ih)), calc(var(--ay, 0.5) * 100cqh - var(--fy) * var(--ih)), 0px) !important;
+  }
+}
+
 ::selection {
   color: #03120d;
   background: #ffc45f;

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 import { LinkButton } from "@/components/ui/link-button";
 import styles from "./page-hero.module.css";
+import { FocalImage } from "@/components/ui/focal-image";
 
 type PageHeroProps = {
   eyebrow: string;
@@ -21,10 +21,9 @@ export function PageHero({ eyebrow, title, subtitle, image, actionLabel, actionH
       <div
         className={`${styles.image} ${image.includes("09_10_41") || image.includes("navy-pinstripe") || image.includes("brick-portrait-horizontal") || image.includes("executive-office") ? styles.founderImage : ""}`}
       >
-        <Image
+        <FocalImage
           src={image}
           alt={`${title} — Thomas Everette Jr., LLC`}
-          fill
           priority
           sizes="100vw"
         />

@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ArrowDown, MoveDownRight } from "lucide-react";
 import { LinkButton } from "@/components/ui/link-button";
 import { imageLibrary } from "@/lib/site";
 import styles from "./home-hero.module.css";
+import { FocalImage } from "@/components/ui/focal-image";
 
 export function HomeHero() {
   const root = useRef<HTMLElement>(null);
@@ -26,10 +26,9 @@ export function HomeHero() {
   return (
     <section className={styles.hero} ref={root}>
       <div ref={image} className={styles.background}>
-        <Image
+        <FocalImage
           src={imageLibrary.hero}
           alt="Modern commercial architecture representing real estate investment and development"
-          fill
           priority
           sizes="100vw"
         />

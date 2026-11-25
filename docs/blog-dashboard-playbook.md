@@ -165,7 +165,8 @@ scripts/blog-posts/*.md      post files with front matter
 18. **Testing only in dev.** The dev server bypassed reCAPTCHA, origin and size checks. Test the **production build**, and test against a **copy** of the database.
 19. **Alt text shown as a visible caption.** The featured image's alt text was printed under the picture, and the client read it as a leftover AI prompt. Alt text belongs only in the `alt` attribute. Show a caption only if the owner supplies a separate caption field, and never auto-print alt text.
 20. **Client copy not proofread.** The supplied article opened with three run-on sentences, and the client sent them back. Before publishing client-supplied text, do a copy pass (run-ons, "his/her", odd characters, brand-name consistency), keep the meaning, and tell the owner what you changed. Never silently rewrite facts or numbers.
-21. **Promising before verifying.** Say what was and was not verified (for example "admin screens are behind login, I could not check them live").
+21. **Photos cropped differently on every screen.** Each image had its own hand-tuned `object-position`, so heads were cut off and people drifted off-centre on phones, tablets or wide screens. Never position photos by hand. Use one focal-point system (a registry of each photo's subject and face box, a single image component, crop computed in CSS) and a script that measures every image on every page at many widths. Run it before every deploy.
+22. **Promising before verifying.** Say what was and was not verified (for example "admin screens are behind login, I could not check them live").
 
 ---
 

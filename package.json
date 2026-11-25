@@ -10,6 +10,7 @@
     "cpanel:start": "node app.js",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "check:images": "node scripts/check-images.mjs",
     "security:audit": "npm audit --audit-level=moderate",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
@@ -39,6 +40,7 @@
     "@types/react-dom": "^19.1.0",
     "eslint": "^9.28.0",
     "eslint-config-next": "^15.4.0",
+    "playwright-core": "^1.65.1",
     "sharp": "^0.35.4",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3"

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowDownRight, Building2, ChartNoAxesCombined, KeyRound, MoveUpRight } from "lucide-react";
 import { CtaBand } from "@/components/site/cta-band";
 import { FocusGrid } from "@/components/site/focus-grid";
@@ -9,6 +8,7 @@ import { LinkButton } from "@/components/ui/link-button";
 import { Reveal } from "@/components/ui/reveal";
 import { imageLibrary, siteConfig } from "@/lib/site";
 import styles from "./page.module.css";
+import { FocalImage } from "@/components/ui/focal-image";
 
 const services = [
   {
@@ -88,10 +88,9 @@ export default function HomePage() {
                 aria-label="Read Thomas Everette Jr. founder story"
               >
                 <div className={styles.leadershipImage}>
-                  <Image
+                  <FocalImage
                     src={imageLibrary.founderExecutiveOffice}
                     alt="Thomas J. Everette Jr. seated at desk in executive office"
-                    fill
                     sizes="(max-width: 900px) 100vw, 40vw"
                   />
                 </div>
@@ -136,7 +135,7 @@ export default function HomePage() {
         <div className={`${styles.editorialGrid} container`}>
           <Reveal className={styles.editorialImageMain}>
             <div>
-              <Image src={imageLibrary.commercial} alt="Commercial redevelopment property" fill sizes="(max-width: 900px) 100vw, 58vw" />
+              <FocalImage src={imageLibrary.commercial} alt="Commercial redevelopment property" sizes="(max-width: 900px) 100vw, 58vw" />
             </div>
             <span>Commercial Redevelopment · Southeastern United States</span>
           </Reveal>
@@ -151,7 +150,7 @@ export default function HomePage() {
           </Reveal>
           <Reveal className={styles.editorialImageSmall} delay={0.12}>
             <div>
-              <Image src={imageLibrary.boardroom} alt="Investor boardroom discussion" fill sizes="(max-width: 900px) 82vw, 32vw" />
+              <FocalImage src={imageLibrary.boardroom} alt="Investor boardroom discussion" sizes="(max-width: 900px) 82vw, 32vw" />
             </div>
             <span>Disciplined underwriting · Active stewardship</span>
           </Reveal>
@@ -202,7 +201,7 @@ export default function HomePage() {
       {/* Mission Section */}
       <section className={styles.mission}>
         <div className={styles.missionImage}>
-          <Image src={imageLibrary.waterfront} alt="Waterfront real estate development" fill sizes="100vw" />
+          <FocalImage src={imageLibrary.waterfront} alt="Waterfront real estate development" sizes="100vw" />
         </div>
         <div className={styles.missionShade} />
         <div className={`${styles.missionInner} container`}>
@@ -226,7 +225,7 @@ export default function HomePage() {
           <div className={styles.pathwayGrid}>
             <Reveal className={styles.pathway}>
               <div className={styles.pathwayImage}>
-                <Image src={imageLibrary.commercial} alt="Commercial acquisition opportunity" fill sizes="(max-width: 900px) 100vw, 50vw" />
+                <FocalImage src={imageLibrary.commercial} alt="Commercial acquisition opportunity" sizes="(max-width: 900px) 100vw, 50vw" />
               </div>
               <span>For Property Owners</span>
               <h3>Submit an acquisition opportunity.</h3>
@@ -236,7 +235,7 @@ export default function HomePage() {
             </Reveal>
             <Reveal className={`${styles.pathway} ${styles.pathwayDark}`} delay={0.08}>
               <div className={styles.pathwayImage}>
-                <Image src={imageLibrary.boardroom} alt="Investor partnership discussion" fill sizes="(max-width: 900px) 100vw, 50vw" />
+                <FocalImage src={imageLibrary.boardroom} alt="Investor partnership discussion" sizes="(max-width: 900px) 100vw, 50vw" />
               </div>
               <span>For Qualified Investors</span>
               <h3>Explore strategic partnerships.</h3>

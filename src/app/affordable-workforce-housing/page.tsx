@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ArrowRight, Building, Home, Layers, Sparkles, Users } from "lucide-react";
 import { CtaBand } from "@/components/site/cta-band";
 import { PageHero } from "@/components/site/page-hero";
@@ -8,6 +7,7 @@ import { LinkButton } from "@/components/ui/link-button";
 import { imageLibrary, siteConfig } from "@/lib/site";
 import oppStyles from "../opportunity-pages.module.css";
 import styles from "./affordable-housing.module.css";
+import { FocalImage } from "@/components/ui/focal-image";
 
 export const metadata: Metadata = {
   title: "Affordable & Workforce Housing Development in North Carolina",
@@ -220,10 +220,9 @@ export default function AffordableWorkforceHousingPage() {
           <div className={styles.promotionalGrid}>
             <Reveal className={styles.promotionalImageWrapper}>
               <div className={styles.promotionalImage}>
-                <Image
+                <FocalImage
                   src={imageLibrary.project06}
                   alt="Thomas Everette Jr. at a residential development site"
-                  fill
                   sizes="(max-width: 900px) 100vw, 48vw"
                 />
               </div>
@@ -274,7 +273,7 @@ export default function AffordableWorkforceHousingPage() {
             {constructionMedia.map((item, index) => (
               <Reveal className={styles.galleryCard} delay={index * 0.04} key={item.title}>
                 <div className={styles.galleryImage}>
-                  <Image src={item.image} alt={item.alt} fill sizes="(max-width: 900px) 100vw, 33vw" />
+                  <FocalImage src={item.image} alt={item.alt} sizes="(max-width: 900px) 100vw, 33vw" />
                 </div>
                 <div className={styles.galleryCaption}>
                   <span className={styles.galleryStage}>{item.stage}</span>

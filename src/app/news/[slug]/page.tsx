@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { CtaBand } from "@/components/site/cta-band";
+import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { getPostBySlug } from "@/lib/blog";
 import { Markdown } from "@/components/site/markdown";
@@ -83,52 +84,27 @@ export default async function NewsArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
       />
 
-      {/* Article Header */}
-      <header className={styles.articleHeader}>
-        <div className="container">
-          <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <ChevronRight size={14} aria-hidden="true" />
-            <Link href="/news">News & Media</Link>
-            <ChevronRight size={14} aria-hidden="true" />
-            <span>{article.category}</span>
-          </nav>
-          <Reveal>
-            <p className="eyebrow">{article.category}</p>
-            <h1 className={styles.articleDetailTitle}>{article.title}</h1>
-            <div className={styles.articleDetailMeta}>
-              <span>
-                <strong>Published:</strong> {new Date(article.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
-              </span>
-              <span>·</span>
-              <span>
-                <strong>Author:</strong> {article.author}
-              </span>
-              <span>·</span>
-              <span>
-                <strong>Reading time:</strong> {article.readingTime}
-              </span>
-            </div>
-          </Reveal>
-        </div>
-      </header>
-
-      {/* Featured Image */}
-      <section className={styles.articleFeaturedImageSection}>
-        <div className="container" style={{ maxWidth: 1040 }}>
-          <Reveal>
-            <div className={styles.articleFeaturedImage}>
-              <FocalImage
-                src={article.featuredImage}
-                alt={article.imageAlt}
-                priority
-                unoptimized={article.featuredImage.startsWith("/uploads/")}
-                sizes="(max-width: 1040px) 100vw, 1040px"
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        variant="article"
+        eyebrow={article.category}
+        title={article.title}
+        subtitle={article.excerpt}
+        image={article.featuredImage}
+        imageAlt={article.imageAlt}
+        unoptimized={article.featuredImage.startsWith("/uploads/")}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "News & Media", href: "/news" },
+          { label: article.category },
+        ]}
+        meta={
+          <>
+            <span><strong>Published:</strong> {new Date(article.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
+            <span><strong>Author:</strong> {article.author}</span>
+            <span><strong>Reading time:</strong> {article.readingTime}</span>
+          </>
+        }
+      />
 
       {/* Article Body */}
       <article className={styles.articleBodySection}>

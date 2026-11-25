@@ -26,23 +26,6 @@
   box-shadow: 0 14px 48px rgba(0, 0, 0, .16);
 }
 
-.light:not(.scrolled) {
-  color: var(--ink);
-}
-
-.light:not(.scrolled) .brandText small {
-  color: var(--slate);
-}
-
-.light:not(.scrolled) .desktopNav a {
-  color: var(--slate);
-}
-
-.light:not(.scrolled) .desktopNav a:hover,
-.light:not(.scrolled) .desktopNav .active {
-  color: var(--ink);
-}
-
 .inner {
   position: relative;
   z-index: 2;

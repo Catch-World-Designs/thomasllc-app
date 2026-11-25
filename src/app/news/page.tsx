@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CtaBand } from "@/components/site/cta-band";
+import { PageHero } from "@/components/site/page-hero";
 import { Reveal } from "@/components/ui/reveal";
 import { getAllPosts } from "@/lib/blog";
 import { imageLibrary, siteConfig } from "@/lib/site";
@@ -36,28 +37,15 @@ export default async function NewsPage() {
 
   return (
     <>
-      <section className={styles.newsHero}>
-        <div
-          className={styles.newsHeroImage}
-        >
-          <FocalImage
-            src={imageLibrary.founderChicagoTrade}
-            alt="Thomas Everette Jr. in front of the Chicago Board of Trade building"
-            priority
-            sizes="(max-width: 900px) 58vw, 46vw"
-          />
-        </div>
-        <div className="container">
-          <Reveal className={styles.newsHeroCopy}>
-            <p className="eyebrow">News & Media</p>
-            <h1>Company Announcements & Industry Insights</h1>
-            <p>
-              Stay informed with official updates from Thomas Everette Jr., LLC, covering real estate acquisitions,
-              development milestones, market insights, and industry conferences.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        compactTitle
+        eyebrow="News & Media"
+        title="Company Announcements & Industry Insights"
+        subtitle="Stay informed with official updates from Thomas Everette Jr., LLC, covering real estate acquisitions, development milestones, market insights, and industry conferences."
+        image={imageLibrary.founderChicagoTrade}
+        imageAlt="Thomas Everette Jr. in front of the Chicago Board of Trade building"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "News & Media" }]}
+      />
 
       <section className="section">
         <div className="container">

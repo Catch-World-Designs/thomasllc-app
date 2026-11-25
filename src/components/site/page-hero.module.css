@@ -66,6 +66,16 @@
   width: 13px;
 }
 
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breadcrumb a:hover {
+  color: var(--bronze-light);
+}
+
 .copy {
   min-width: 0;
   max-width: 1080px;
@@ -95,6 +105,20 @@
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+/* Where the photo's subject sits in the frame (see FocalImage). With copy on the left,
+   the subject moves a little to the right when the photo is wider than the frame. */
+@media (min-width: 900px) {
+  .image img {
+    --ax: 0.64;
+  }
+}
+
+@media (max-width: 640px) {
+  .image img {
+    --ay: 0.36;
+  }
 }
 
 /* Founder Story keeps the complete horizontal executive photograph visible. */
@@ -178,5 +202,120 @@
 
   .founderStoryHero .copy h1 {
     font-size: clamp(2.8rem, 13vw, 4.6rem);
+  }
+}
+
+/* News article hero: split layout so long headlines never cover the person.
+   Text sits on the left over dark green, the photo has its own frame on the right and its
+   subject is centred in that frame (FocalImage). On tablets and phones the photo goes on
+   top and the text below. */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 22px;
+  color: rgba(245, 243, 238, 0.84);
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+}
+
+.meta strong {
+  color: var(--bronze-light);
+  font-weight: 600;
+}
+
+.hero.article {
+  min-height: 0;
+}
+
+.hero.article .inner {
+  min-height: min(620px, 78svh);
+}
+
+.hero.article .copy {
+  max-width: 680px;
+}
+
+.hero.article .copy h1 {
+  margin-bottom: 20px;
+  font-size: clamp(2.1rem, 3.6vw, 3.6rem);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.hero.article .image img {
+  --ax: 0.5;
+}
+
+@media (min-width: 901px) {
+  .hero.article .image {
+    inset: 82px 0 0 auto;
+    width: min(52%, 800px);
+  }
+
+  .hero.article .overlay {
+    background:
+      linear-gradient(90deg, #02100b 0%, #02100b 46%, rgba(2, 16, 11, 0.8) 56%, rgba(2, 16, 11, 0.2) 80%, rgba(2, 16, 11, 0.04) 100%),
+      linear-gradient(180deg, rgba(2, 16, 11, 0.6) 0%, rgba(2, 16, 11, 0) 28%, rgba(2, 16, 11, 0.35) 100%);
+  }
+
+  .hero.article .copy {
+    max-width: min(680px, 52%);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero.article {
+    display: flex;
+    flex-direction: column;
+    background: #02100b;
+  }
+
+  .hero.article .image {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    flex: 0 0 auto;
+  }
+
+  .hero.article .image img {
+    --ay: 0.4;
+  }
+
+  .hero.article .overlay {
+    inset: 0 0 auto;
+    height: calc(100vw * 11 / 16);
+    background: linear-gradient(180deg, rgba(2, 16, 11, 0.55) 0%, rgba(2, 16, 11, 0) 38%, rgba(2, 16, 11, 0.9) 100%);
+  }
+
+  .hero.article .inner {
+    min-height: 0;
+    gap: 26px;
+    padding-top: 28px;
+    padding-bottom: 48px;
+    background: #02100b;
+  }
+
+  .hero.article .copy h1 {
+    font-size: clamp(1.9rem, 6.2vw, 3rem);
+    line-height: 1.05;
+  }
+}
+
+/* Long headline on phones (news list): keep words whole. */
+@media (max-width: 640px) {
+  .hero.compactTitle .copy h1 {
+    font-size: clamp(2.2rem, 10.2vw, 3.4rem);
+    line-height: 1;
+  }
+
+  /* Article breadcrumb: keep it on one line (Home > News & Media). */
+  .hero.article .crumb:last-child {
+    display: none;
+  }
+
+  .hero.article .crumb:nth-last-child(2) svg {
+    display: none;
   }
 }

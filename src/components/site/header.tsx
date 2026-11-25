@@ -30,7 +30,6 @@ export function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const isLightPage = pathname === "/news";
 
   const isMoreActive = moreDesktopLinks.some((item) => item.href === pathname);
 
@@ -83,7 +82,7 @@ export function Header() {
   }, [open, dropdownOpen]);
 
   return (
-    <header className={`${styles.header} ${isLightPage ? styles.light : ""} ${scrolled ? styles.scrolled : ""} ${open ? styles.menuActive : ""}`}>
+    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${open ? styles.menuActive : ""}`}>
       <div className={`${styles.inner} container`}>
         <Link className={styles.brand} href="/" aria-label="Thomas Everette Jr., LLC home">
           <span className={styles.mark}>{siteConfig.shortName}</span>

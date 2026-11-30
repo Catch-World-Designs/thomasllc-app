@@ -16,3 +16,4 @@ responsive-audit/
 dev-server.log
 dev-server-error.log
 npm-debug.log*
+maintenance.on

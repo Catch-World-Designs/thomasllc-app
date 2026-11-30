@@ -350,3 +350,18 @@ npm run check:images                # terminal 2 (BASE_URL=http://localhost:3000
 
 `scripts/check-images.mjs` opens every page in the sitemap at 9 screen widths (360 to 1920px), measures where each subject really lands, and fails if a face is cropped, a subject is not as centred as its frame allows, a cropped image is not registered or not using `FocalImage`, the registry size does not match the file, an image is broken, or a page scrolls sideways. Reports and screenshots of failures go to `tmp/image-check/`. Set `SHOTS=person` to also save screenshots of every person photo for a visual review, and `CHROME_PATH` if Chrome is installed somewhere unusual.
 
+## 14. Maintenance mode (temporarily taking the site down)
+
+`app.js` serves a "We will be back shortly" page (HTTP 503 with `Retry-After`, `noindex`) to every public request while the file `maintenance.on` exists next to it. Nothing else changes: database, uploads, code and `.env` are untouched, and no restart or rebuild is needed to switch it on or off. Google treats a 503 as a temporary outage, so pages stay in search results.
+
+On the server (the `deploy` script installs the `maintenance` shortcut; open a new terminal after the first deploy):
+
+```bash
+maintenance on         # public site shows the maintenance page; /admin still works
+maintenance lockdown   # same, but /admin and /api/admin are blocked too
+maintenance off        # back to normal
+maintenance status     # what the site is doing right now
+```
+
+Without the shortcut: `bash scripts/maintenance.sh on|off|status`, or create / delete `maintenance.on` by hand in the app folder. While it is on, website forms (contact, investor, property, newsletter) return a 503 JSON error. `maintenance.on` is git-ignored, so a deploy never switches it on or off by accident.
+

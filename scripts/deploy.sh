@@ -61,5 +61,11 @@ if ! grep -q "alias deploy=" "$HOME/.bashrc" 2>/dev/null; then
   echo "Shortcut installed: next time just type  deploy  (open a new terminal first)."
 fi
 
+# Install the short `maintenance` command once (maintenance on | lockdown | off | status).
+if ! grep -q "alias maintenance=" "$HOME/.bashrc" 2>/dev/null; then
+  echo "alias maintenance='bash $APP_DIR/scripts/maintenance.sh'" >> "$HOME/.bashrc"
+  echo "Shortcut installed: maintenance on | off | status  (open a new terminal first)."
+fi
+
 echo
 echo "DEPLOY OK: $(git log --oneline -1)"
